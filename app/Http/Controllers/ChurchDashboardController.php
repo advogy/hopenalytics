@@ -535,7 +535,7 @@ class ChurchDashboardController extends Controller
 
     public function personalPlatformComparison(Request $request, string $platform = 'semua')
     {
-        $platformLabels = ['semua' => 'Semua'] + AppSetting::current()->enabledPlatformLabels();
+        $platformLabels = ['semua' => __('comparison.sort_all')] + AppSetting::current()->enabledPlatformLabels();
         $metricLabels = AppSetting::filterEnabledMetrics(['posts' => __('common.metric_posts'), 'views' => __('common.metric_views'), 'likes' => __('common.metric_likes'), 'comments' => __('common.metric_comments'), 'shares' => __('common.metric_shares'), 'reach' => __('common.metric_reach')]);
         $metricPlatforms = $this->metricPlatforms();
 
@@ -785,7 +785,7 @@ class ChurchDashboardController extends Controller
 
     public function organizationPlatformComparison(Request $request, string $platform = 'semua')
     {
-        $platformLabels = ['semua' => 'Semua'] + AppSetting::current()->enabledPlatformLabels();
+        $platformLabels = ['semua' => __('comparison.sort_all')] + AppSetting::current()->enabledPlatformLabels();
         $metricLabels = AppSetting::filterEnabledMetrics(['posts' => __('common.metric_posts'), 'views' => __('common.metric_views'), 'likes' => __('common.metric_likes'), 'comments' => __('common.metric_comments'), 'shares' => __('common.metric_shares'), 'reach' => __('common.metric_reach')]);
         $metricPlatforms = $this->metricPlatforms();
 
@@ -869,7 +869,7 @@ class ChurchDashboardController extends Controller
 
     public function institutionPlatformComparison(Request $request, string $platform = 'semua')
     {
-        $platformLabels = ['semua' => 'Semua'] + AppSetting::current()->enabledPlatformLabels();
+        $platformLabels = ['semua' => __('comparison.sort_all')] + AppSetting::current()->enabledPlatformLabels();
         $metricLabels = AppSetting::filterEnabledMetrics(['posts' => __('common.metric_posts'), 'views' => __('common.metric_views'), 'likes' => __('common.metric_likes'), 'comments' => __('common.metric_comments'), 'shares' => __('common.metric_shares'), 'reach' => __('common.metric_reach')]);
         $metricPlatforms = $this->metricPlatforms();
 
@@ -1767,7 +1767,7 @@ class ChurchDashboardController extends Controller
 
     public function platformComparison(Request $request, string $platform = 'semua')
     {
-        $platformLabels = ['semua' => 'Semua'] + AppSetting::current()->enabledPlatformLabels();
+        $platformLabels = ['semua' => __('comparison.sort_all')] + AppSetting::current()->enabledPlatformLabels();
         $metricLabels = AppSetting::filterEnabledMetrics(['posts' => __('common.metric_posts'), 'views' => __('common.metric_views'), 'likes' => __('common.metric_likes'), 'comments' => __('common.metric_comments'), 'shares' => __('common.metric_shares'), 'reach' => __('common.metric_reach')]);
         $metricPlatforms = $this->metricPlatforms();
 
