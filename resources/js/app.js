@@ -19,3 +19,5 @@ L.Icon.Default.mergeOptions({
 });
 
 window.L = L;
+
+import './app-shell';
