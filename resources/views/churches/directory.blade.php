@@ -42,12 +42,22 @@
         @endcan
     </div>
 
+    @php
+        $sharedTabParams = array_filter([
+            'search' => $search !== '' ? $search : null,
+            'platform' => $selectedPlatform,
+            'union_id' => $selectedUnionId,
+            'conference_id' => $selectedConferenceId,
+            'auto_fetch' => $autoFetch,
+        ]);
+    @endphp
     <x-tab-bar>
-        <x-tab-button tab-key="organisasi" :note="__('tabs.directory_organisasi')">{{ __('comparison.organization_label') }}</x-tab-button>
-        <x-tab-button tab-key="gereja" :note="__('tabs.directory_gereja')">{{ __('common.church') }}</x-tab-button>
-        <x-tab-button tab-key="institusi" :note="__('tabs.directory_institusi')">{{ __('common.institution') }}</x-tab-button>
-        <x-tab-button tab-key="personal" :note="__('tabs.directory_personal')">{{ __('common.personal') }}</x-tab-button>
+        <x-tab-link :href="route('churches.directory', ['tab' => 'organisasi'] + $sharedTabParams)" :active="$activeTab === 'organisasi'">{{ __('comparison.organization_label') }}</x-tab-link>
+        <x-tab-link :href="route('churches.directory', ['tab' => 'gereja'] + $sharedTabParams)" :active="$activeTab === 'gereja'">{{ __('common.church') }}</x-tab-link>
+        <x-tab-link :href="route('churches.directory', ['tab' => 'institusi'] + $sharedTabParams)" :active="$activeTab === 'institusi'">{{ __('common.institution') }}</x-tab-link>
+        <x-tab-link :href="route('churches.directory', ['tab' => 'personal'] + $sharedTabParams)" :active="$activeTab === 'personal'">{{ __('common.personal') }}</x-tab-link>
     </x-tab-bar>
+    <x-tab-note :note="__('tabs.directory_'.$activeTab)" />
 
     <x-filter-card :clear-url="$hasDirectoryFilters ? route('churches.directory', ['tab' => $activeTab]) : null">
         <form id="directory-filter-form" method="GET" class="flex flex-wrap items-stretch gap-3">
@@ -88,7 +98,8 @@
                  existing show/hide-per-tab logic drives these too) — sortable columns differ per
                  entity type, so a single shared control couldn't offer the right options for
                  whichever tab is currently active. --}}
-            <label class="relative flex-1 min-w-[180px]" data-tab-panel="organisasi">
+            @if ($activeTab === 'organisasi')
+            <label class="relative flex-1 min-w-[180px]">
                 <select
                     name="sort_organisasi"
                     onchange="this.form.submit()"
@@ -99,7 +110,8 @@
                 </select>
                 <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             </label>
-            <label class="relative flex-1 min-w-[180px]" data-tab-panel="gereja">
+            @elseif ($activeTab === 'gereja')
+            <label class="relative flex-1 min-w-[180px]">
                 <select
                     name="sort_gereja"
                     onchange="this.form.submit()"
@@ -114,7 +126,8 @@
                 </select>
                 <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             </label>
-            <label class="relative flex-1 min-w-[180px]" data-tab-panel="institusi">
+            @elseif ($activeTab === 'institusi')
+            <label class="relative flex-1 min-w-[180px]">
                 <select
                     name="sort_institusi"
                     onchange="this.form.submit()"
@@ -127,7 +140,8 @@
                 </select>
                 <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             </label>
-            <label class="relative flex-1 min-w-[180px]" data-tab-panel="personal">
+            @elseif ($activeTab === 'personal')
+            <label class="relative flex-1 min-w-[180px]">
                 <select
                     name="sort_personal"
                     onchange="this.form.submit()"
@@ -142,6 +156,7 @@
                 </select>
                 <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             </label>
+            @endif
 
             <label class="relative flex-1 min-w-[180px]">
                 <x-icon name="globe-alt" class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -165,7 +180,8 @@
     </x-filter-card>
 
     {{-- ===================== TAB: ORGANISASI ===================== --}}
-    <div data-tab-panel="organisasi">
+    @if ($activeTab === 'organisasi')
+    <div>
         <div class="rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/5 dark:bg-slate-900">
             <div class="flex items-center justify-between gap-3 px-4 py-3">
                 <x-group-toggle-all-button scope="directory-organization" />
@@ -213,7 +229,8 @@
     </div>
 
     {{-- ===================== TAB: GEREJA ===================== --}}
-    <div data-tab-panel="gereja">
+    @elseif ($activeTab === 'gereja')
+    <div>
         <div class="rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/5 dark:bg-slate-900">
             <div class="flex items-center justify-between gap-3 px-4 py-3">
                 <x-group-toggle-all-button scope="directory-church" />
@@ -262,7 +279,8 @@
     </div>
 
     {{-- ===================== TAB: INSTITUSI ===================== --}}
-    <div data-tab-panel="institusi">
+    @elseif ($activeTab === 'institusi')
+    <div>
         <div class="rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/5 dark:bg-slate-900">
             <div class="flex items-center justify-between gap-3 px-4 py-3">
                 <x-group-toggle-all-button scope="directory-institution" />
@@ -310,7 +328,8 @@
     </div>
 
     {{-- ===================== TAB: PERSONAL ===================== --}}
-    <div data-tab-panel="personal">
+    @elseif ($activeTab === 'personal')
+    <div>
         <div class="rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/5 dark:bg-slate-900">
             <div class="flex items-center justify-between gap-3 px-4 py-3">
                 <x-group-toggle-all-button scope="directory-person" />
@@ -356,7 +375,7 @@
             @endif
         </div>
     </div>
+    @endif
 
     @include('partials.analytics-group-toggle', ['expandGroupsByDefault' => $hasDirectoryFilters])
-    @include('partials.tab-script', ['activeTab' => $activeTab])
 @endsection

@@ -39,8 +39,8 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
   - Extracted `readySocialsQuery()` and `dispatchSocialBatch()`, and added an early return in `all()` when 0 accounts are due so it never dispatches an empty `Bus::batch([])`.
 - **Added RBAC & fencing tests (`tests/Feature/RbacAccessTest.php`):**
   - No-DB feature tests (matching `LocaleDetectionTest`) covering global-only `trigger-refresh`/`settings`/`queue`/`goals`, SuperAdmin-only gates, read-only `Pimpinan` blocks, and `RedirectUnassignedMembers` allow/block rules.
-- **Active-tab-only server rendering on Kelola Akun (`app/Http/Controllers/Admin/AccountController.php`, `resources/views/admin/accounts/index.blade.php`):**
-  - `AccountController::index()` now queries and paginates only `$activeTab` (instead of all 6 tabs at once), and `admin/accounts/index.blade.php` uses `<x-tab-link>` URLs instead of rendering 5 hidden DOM panels.
+- **Active-tab-only server rendering on Kelola Akun & Directory (`app/Http/Controllers/Admin/AccountController.php`, `app/Http/Controllers/ChurchDashboardController.php`, `resources/views/admin/accounts/index.blade.php`, `resources/views/churches/directory.blade.php`):**
+  - `AccountController::index()` now queries and paginates only `$activeTab` (instead of all 6 tabs at once), and `ChurchDashboardController::directory()` now queries only `$activeTab` (instead of all 4 tabs at once), preserving search/region/platform filters across `<x-tab-link>` tab switches.
 - **Extracted app-shell inline JS into Vite (`resources/js/app-shell.js`, `resources/js/app.js`, `resources/views/layouts/app.blade.php`):**
   - Moved ~320 lines of inline `<script>` (theme/sidebar/mobile/account menus, refresh progress widget, export dialog) into `resources/js/app-shell.js` bundled by Vite, leaving only `window.hopenalyticsConfig` in `app.blade.php`.
 

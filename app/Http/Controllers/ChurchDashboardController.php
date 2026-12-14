@@ -1330,93 +1330,109 @@ class ChurchDashboardController extends Controller
         // isUniView(), since the directory is unscoped for every viewer (see above): even an
         // admin_gereja can browse every Uni/Daerah's entries on this page, so grouping is always
         // potentially multi-region here regardless of who's looking.
-        $churches = Church::query()
-            ->where('is_active', true)
-            ->when($search, fn ($q) => $q->where(fn ($q2) => $q2
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('city', 'like', "%{$search}%"),
-            ))
-            ->tap($applyChurchRegionFilter)
-            ->when($hideEmptyChurches, fn ($q) => $q->whereHas('socials', $socialsFilter))
-            ->with(['socials' => $socialsFilter, 'conference.union.division'])
-            ->tap(fn ($q) => match ($sortGereja) {
-                'name_desc' => $q->orderByDesc('name'),
-                'city_asc' => $q->orderBy('city')->orderBy('name'),
-                'city_desc' => $q->orderByDesc('city')->orderBy('name'),
-                'daerah_asc' => $q->orderBy(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
-                'daerah_desc' => $q->orderByDesc(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->get();
-        $groupedChurches = $this->groupByRegion($churches, fn ($church) => $church);
+        $churches = collect();
+        $groupedChurches = collect();
+        if ($activeTab === 'gereja') {
+            $churches = Church::query()
+                ->where('is_active', true)
+                ->when($search, fn ($q) => $q->where(fn ($q2) => $q2
+                    ->where('name', 'like', "%{$search}%")
+                    ->orWhere('city', 'like', "%{$search}%"),
+                ))
+                ->tap($applyChurchRegionFilter)
+                ->when($hideEmptyChurches, fn ($q) => $q->whereHas('socials', $socialsFilter))
+                ->with(['socials' => $socialsFilter, 'conference.union.division'])
+                ->tap(fn ($q) => match ($sortGereja) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'city_asc' => $q->orderBy('city')->orderBy('name'),
+                    'city_desc' => $q->orderByDesc('city')->orderBy('name'),
+                    'daerah_asc' => $q->orderBy(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
+                    'daerah_desc' => $q->orderByDesc(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->get();
+            $groupedChurches = $this->groupByRegion($churches, fn ($church) => $church);
+        }
 
-        $people = Person::query()
-            ->where('is_active', true)
-            ->when($search, fn ($q) => $q->where(fn ($q2) => $q2
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('city', 'like', "%{$search}%"),
-            ))
-            ->tap($applyPersonOrInstitutionRegionFilter)
-            ->when($hideEmptyPeople, fn ($q) => $q->whereHas('socials', $socialsFilter))
-            ->with(['socials' => $socialsFilter, 'conference.union.division', 'union.division'])
-            ->tap(fn ($q) => match ($sortPersonal) {
-                'name_desc' => $q->orderByDesc('name'),
-                'city_asc' => $q->orderBy('city')->orderBy('name'),
-                'city_desc' => $q->orderByDesc('city')->orderBy('name'),
-                'scope_asc' => $q->orderBy($this->directoryScopeOrderExpression('people'))->orderBy('name'),
-                'scope_desc' => $q->orderByDesc($this->directoryScopeOrderExpression('people'))->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->get();
-        $groupedPeople = $this->groupByRegion($people, fn ($person) => $person);
+        $people = collect();
+        $groupedPeople = collect();
+        if ($activeTab === 'personal') {
+            $people = Person::query()
+                ->where('is_active', true)
+                ->when($search, fn ($q) => $q->where(fn ($q2) => $q2
+                    ->where('name', 'like', "%{$search}%")
+                    ->orWhere('city', 'like', "%{$search}%"),
+                ))
+                ->tap($applyPersonOrInstitutionRegionFilter)
+                ->when($hideEmptyPeople, fn ($q) => $q->whereHas('socials', $socialsFilter))
+                ->with(['socials' => $socialsFilter, 'conference.union.division', 'union.division'])
+                ->tap(fn ($q) => match ($sortPersonal) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'city_asc' => $q->orderBy('city')->orderBy('name'),
+                    'city_desc' => $q->orderByDesc('city')->orderBy('name'),
+                    'scope_asc' => $q->orderBy($this->directoryScopeOrderExpression('people'))->orderBy('name'),
+                    'scope_desc' => $q->orderByDesc($this->directoryScopeOrderExpression('people'))->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->get();
+            $groupedPeople = $this->groupByRegion($people, fn ($person) => $person);
+        }
 
-        $institutions = Institution::query()
-            ->where('is_active', true)
-            ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
-            ->tap($applyPersonOrInstitutionRegionFilter)
-            ->when($hideEmptyInstitutions, fn ($q) => $q->whereHas('socials', $socialsFilter))
-            ->with(['socials' => $socialsFilter, 'conference.union.division', 'union.division'])
-            ->tap(fn ($q) => match ($sortInstitusi) {
-                'name_desc' => $q->orderByDesc('name'),
-                'region_asc' => $q->orderBy($this->directoryScopeOrderExpression('institutions'))->orderBy('name'),
-                'region_desc' => $q->orderByDesc($this->directoryScopeOrderExpression('institutions'))->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->get();
-        $groupedInstitutions = $this->groupByRegion($institutions, fn ($institution) => $institution);
+        $institutions = collect();
+        $groupedInstitutions = collect();
+        if ($activeTab === 'institusi') {
+            $institutions = Institution::query()
+                ->where('is_active', true)
+                ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
+                ->tap($applyPersonOrInstitutionRegionFilter)
+                ->when($hideEmptyInstitutions, fn ($q) => $q->whereHas('socials', $socialsFilter))
+                ->with(['socials' => $socialsFilter, 'conference.union.division', 'union.division'])
+                ->tap(fn ($q) => match ($sortInstitusi) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'region_asc' => $q->orderBy($this->directoryScopeOrderExpression('institutions'))->orderBy('name'),
+                    'region_desc' => $q->orderByDesc($this->directoryScopeOrderExpression('institutions'))->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->get();
+            $groupedInstitutions = $this->groupByRegion($institutions, fn ($institution) => $institution);
+        }
 
-        $unions = Union::query()
-            ->where('is_active', true)
-            ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
-            ->tap($applyUnionRegionFilter)
-            ->when($hideEmptyOrganizations, fn ($q) => $q->whereHas('socials', $socialsFilter))
-            ->with(['socials' => $socialsFilter, 'division'])
-            ->orderBy('name', $sortOrganisasi === 'name_desc' ? 'desc' : 'asc')
-            ->get();
+        $organizations = collect();
+        $groupedOrganizations = collect();
+        if ($activeTab === 'organisasi') {
+            $unions = Union::query()
+                ->where('is_active', true)
+                ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
+                ->tap($applyUnionRegionFilter)
+                ->when($hideEmptyOrganizations, fn ($q) => $q->whereHas('socials', $socialsFilter))
+                ->with(['socials' => $socialsFilter, 'division'])
+                ->orderBy('name', $sortOrganisasi === 'name_desc' ? 'desc' : 'asc')
+                ->get();
 
-        $conferences = Conference::query()
-            ->where('is_active', true)
-            ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
-            ->tap($applyConferenceRegionFilter)
-            ->when($hideEmptyOrganizations, fn ($q) => $q->whereHas('socials', $socialsFilter))
-            ->with(['socials' => $socialsFilter, 'union.division'])
-            ->orderBy('name', $sortOrganisasi === 'name_desc' ? 'desc' : 'asc')
-            ->get();
+            $conferences = Conference::query()
+                ->where('is_active', true)
+                ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
+                ->tap($applyConferenceRegionFilter)
+                ->when($hideEmptyOrganizations, fn ($q) => $q->whereHas('socials', $socialsFilter))
+                ->with(['socials' => $socialsFilter, 'union.division'])
+                ->orderBy('name', $sortOrganisasi === 'name_desc' ? 'desc' : 'asc')
+                ->get();
 
-        // Division has no union_id/conference_id column of its own, so — unlike Union/Conference
-        // above — it isn't affected by the union_id/conference_id region-filter picker at all:
-        // every Division is always shown here regardless of the selected filter (the filter only
-        // narrows within a Divisi's own Uni/Daerah descendants).
-        $divisions = Division::query()
-            ->where('is_active', true)
-            ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
-            ->when($hideEmptyOrganizations, fn ($q) => $q->whereHas('socials', $socialsFilter))
-            ->with(['socials' => $socialsFilter])
-            ->orderBy('name', $sortOrganisasi === 'name_desc' ? 'desc' : 'asc')
-            ->get();
+            // Division has no union_id/conference_id column of its own, so — unlike Union/Conference
+            // above — it isn't affected by the union_id/conference_id region-filter picker at all:
+            // every Division is always shown here regardless of the selected filter (the filter only
+            // narrows within a Divisi's own Uni/Daerah descendants).
+            $divisions = Division::query()
+                ->where('is_active', true)
+                ->when($search, fn ($q) => $q->where('name', 'like', "%{$search}%"))
+                ->when($hideEmptyOrganizations, fn ($q) => $q->whereHas('socials', $socialsFilter))
+                ->with(['socials' => $socialsFilter])
+                ->orderBy('name', $sortOrganisasi === 'name_desc' ? 'desc' : 'asc')
+                ->get();
 
-        $organizations = $divisions->concat($unions)->concat($conferences)->values();
-        $groupedOrganizations = $this->groupByRegion($organizations, fn ($organization) => $organization);
+            $organizations = $divisions->concat($unions)->concat($conferences)->values();
+            $groupedOrganizations = $this->groupByRegion($organizations, fn ($organization) => $organization);
+        }
 
         return view('churches.directory', [
             'churches' => $churches,
