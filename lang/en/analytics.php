@@ -28,7 +28,7 @@ return [
 
     'reach_subtitle_youtube' => 'YouTube Subscribers',
     'reach_subtitle_platform' => ':platform Followers',
-    'reach_subtitle_combined' => 'Subscribers & followers across all platforms',
+    'reach_subtitle_combined' => 'Subscribers & followers',
     'suffix_all_churches' => ', all churches',
     'suffix_all_personal' => ', all personal accounts',
     'suffix_all_institutions' => ', all institutions',
