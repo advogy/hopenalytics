@@ -2,16 +2,16 @@
 
 // One-line note under a tab bar saying what the active tab is for (see components/tab-note).
 return [
-    'analytics_organisasi' => 'Statistics for the official Division, Union and Conference accounts: reach, views, likes and posts, with their growth.',
-    'analytics_gereja' => 'Statistics for church social accounts by region, with rankings and growth.',
-    'analytics_institusi' => 'Statistics for institution social accounts in your region, with rankings and growth.',
-    'analytics_personal' => 'Statistics for members\' personal social accounts, with rankings and growth.',
-    'analytics_hastag' => 'Posts from registered accounts that use the hashtags being tracked.',
+    'analytics_organisasi' => 'Official entity growth across reach, views, likes, and posts.',
+    'analytics_gereja' => 'Church social growth and rankings by region.',
+    'analytics_institusi' => 'Institution social growth and rankings in your region.',
+    'analytics_personal' => 'Member personal social growth and rankings.',
+    'analytics_hastag' => 'Posts from registered accounts using tracked hashtags.',
 
-    'directory_organisasi' => 'Official Division, Union and Conference social accounts, to follow or contact.',
-    'directory_gereja' => 'Church social accounts, to follow or contact.',
-    'directory_institusi' => 'Institution social accounts, to follow or contact.',
-    'directory_personal' => 'Members\' personal social accounts, to follow or contact.',
+    'directory_organisasi' => 'Official entity handles to follow or contact.',
+    'directory_gereja' => 'Church handles to follow or contact.',
+    'directory_institusi' => 'Institution handles to follow or contact.',
+    'directory_personal' => 'Member personal handles to follow or contact.',
 
     'accounts_divisi' => 'Add or edit Divisions and manage their official social accounts.',
     'accounts_uni' => 'Add, edit or deactivate Unions and manage their official social accounts.',
@@ -39,10 +39,10 @@ return [
     'profile_personal' => 'Your details and region: Union, Conference and church.',
     'profile_sosial' => 'Your personal social accounts that are tracked.',
 
-    'queue_tertunda' => 'Fetch data per Union, and data fetch jobs still waiting in the queue.',
-    'queue_aktif' => 'Data fetch batches that are running now.',
-    'queue_selesai' => 'Data fetch batches that have finished.',
-    'queue_gagal' => 'Jobs that failed; they can be retried or deleted.',
+    'queue_tertunda' => 'Fetch data per Union and inspect queued jobs.',
+    'queue_aktif' => 'Running batches.',
+    'queue_selesai' => 'Completed batches.',
+    'queue_gagal' => 'Failed jobs ready to retry or delete.',
 
     'audit_aksi' => 'Admin actions: role assignments, account changes and changes to the organisation structure.',
     'audit_login' => 'User sign-in history.',

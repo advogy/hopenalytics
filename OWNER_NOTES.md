@@ -55,6 +55,9 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
 - **Global Admin "View UI As User" Impersonation (`ImpersonateController`, `ApplyImpersonation`, `UserPolicy::impersonate`):**
   - Added an eye-icon **"View UI as this user"** action in Kelola Pengguna (`admin/users/partials/row-actions.blade.php`) gated by `can:impersonate,target` (SuperAdmin & Admin Global only; Admin Global cannot impersonate SuperAdmin or peer Global accounts, and target must be active + verified).
   - Uses `Auth::setUser($target)` in `ApplyImpersonation` middleware so `LoginLog` is never polluted and clicking **"Return to My Account"** (`POST /impersonate/stop`, allowlisted in `RedirectUnassignedMembers`) restores the admin's session immediately.
+- **Impeccable Copy Simplification (`lang/en/*.php`, `lang/id/*.php`):**
+  - Tightened verbose Dashboard subtitles, map summaries, and tab notes (`dashboard.php`, `tabs.php`).
+  - Shortened `Division/Union/Conference` → `Entities` (`All Entities`) in English and `Entitas` (`Semua Entitas`) in Indonesian (`analytics.php`, `comparison.php`, `dashboard.php`) so filter pills and tiles never clip.
 
 ---
 
