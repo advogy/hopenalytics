@@ -6,7 +6,7 @@
 @props(['value', 'growthPercent'])
 
 <div class="mb-6 flex flex-wrap items-center gap-6 rounded-2xl border border-black/5 bg-white p-6 shadow-sm dark:border-white/5 dark:bg-slate-900">
-    <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-950/50 dark:text-blue-300">
+    <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-gold-text shadow-sm dark:bg-gold-soft-dark dark:text-gold-text-dark">
         <x-icon name="arrow-trending-up" class="h-7 w-7" />
     </span>
 

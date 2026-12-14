@@ -24,8 +24,8 @@
 @php
     $unionFieldName ??= 'union_id';
     $conferenceFieldName ??= 'conference_id';
-    $wrapperClass ??= 'w-full sm:w-auto';
-    $inputWidthClass ??= 'w-full sm:w-40';
+    $wrapperClass ??= 'w-full sm:flex-1 sm:min-w-[175px]';
+    $inputWidthClass ??= 'w-full';
     $activeFieldClass = 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200';
     $inactiveFieldClass = 'border-black/10 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 @endphp

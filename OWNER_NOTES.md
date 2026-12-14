@@ -49,6 +49,7 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
   - Loaded `Mulish` (headings/KPIs), `Encode Sans` (body), and `Source Code Pro` (monospace `@handles` in `social-account-row.blade.php`) across `app`, `guest`, and `presentation` layouts.
   - Updated `tab-button`, `tab-link`, `stat-card`, `goal-card`, and `sidebar-nav` to use Warm Gold active underlines/badges and Deep Navy progress bars (leaving the Leaflet map theme for a later pass).
   - Updated `resources/views/churches/index.blade.php` to match the Stitch Dashboard layout: scope pill badge in header, 2×2 Goals grid (`lg:grid-cols-2`), right-aligned `Church | Personal | Combined` toggle in the Growth header row, 4-column warm cream owner-type tiles under Total Social Accounts, and gold underline map tabs.
+  - Updated `analytics-region-filter.blade.php`, `analytics-entity-filter.blade.php`, `analytics-hero-kpi.blade.php`, and `tab-note.blade.php` so Analytics filter pills stretch cleanly without truncating placeholders and hero KPI / tab-note banners use the Stitch warm cream/gold palette.
 
 ---
 
