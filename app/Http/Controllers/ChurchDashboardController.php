@@ -1128,6 +1128,9 @@ class ChurchDashboardController extends Controller
             'selectedConferenceId' => $selectedConferenceId,
             'selectedStartDate' => $selectedStartDate,
             'selectedEndDate' => $selectedEndDate,
+            'isNasionalView' => $this->isNasionalView(),
+            'isUniView' => $this->isUniView(),
+            'showDivisionHeader' => $this->showsDivisionTier(),
         ]);
     }
 

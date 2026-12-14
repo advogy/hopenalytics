@@ -12,21 +12,8 @@
 
     $activeTab = in_array(request()->query('tab'), ['personal', 'institusi', 'gereja', 'hastag'], true) ? request()->query('tab') : 'organisasi';
 
-    // Data Per * tables: a nasional-level viewer gets a 3-tier Uni > Daerah > entity breakdown;
-    // a uni-level viewer gets Daerah > entity (the Uni tier would always be their own single
-    // Uni, so it's not rendered); everyone else (daerah/gereja/institusi-level, and a plain
-    // member — whose analytics scope is now their own Daerah/Uni at most, same breadth, see
-    // BuildsLeaderboards::analyticsChurchScope()) just gets the flat list they already had,
-    // since their scope is already a single Daerah. Mirrors BuildsLeaderboards::
-    // isNasionalView()/isUniView() exactly — duplicated here rather than passed from the
-    // controller since this file computes it once for four tabs' worth of tables at once.
-    $analyticsRole = auth()->user()->role;
-    $isNasionalView = $analyticsRole !== null && ($analyticsRole->hasGlobalAccess() || in_array($analyticsRole->level(), ['global', 'nasional', 'divisi'], true));
-    $isUniView = $analyticsRole !== null && ! $isNasionalView && $analyticsRole->level() === 'uni';
-    // Same reasoning as isUniView() never showing its own Uni tier — a Divisi-level viewer is
-    // isNasionalView() too (they can see multiple Unions), but shouldn't see a Divisi tier for
-    // their own single Divisi.
-    $showDivisionHeader = $isNasionalView && $analyticsRole?->level() !== 'divisi';
+    // $isNasionalView, $isUniView, and $showDivisionHeader are passed from
+    // ChurchDashboardController::analytics() via BuildsLeaderboards so view & controller never drift.
 
     // Defaults so these stay defined even when a tab's entity collection is empty — each tab's
     // own @if ($filteredX->isEmpty()) branch skips straight past the @php block that would
@@ -268,7 +255,7 @@
 @section('title', __('nav.analytics') . ' — ' . config('app.name'))
 
 @section('content')
-    <x-back-link :href="route('churches.index')">
+    <x-back-link :href="auth()->user()?->role === null ? route('akun-saya') : route('churches.index')">
         {{ __('common.back_to_dashboard') }}
     </x-back-link>
 
