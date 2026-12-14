@@ -189,7 +189,7 @@
                 </div>
             </div>
 
-            <div class="mt-5 grid grid-cols-2 gap-3 border-t border-black/5 pt-5 sm:grid-cols-4 dark:border-white/5">
+            <div class="mt-5 grid grid-cols-2 gap-3 border-t border-black/5 pt-5 xl:grid-cols-4 dark:border-white/5">
                 @foreach ($accountsByOwnerType as $row)
                     <div class="rounded-xl bg-gold-soft/75 px-3.5 py-2.5 dark:bg-gold-soft-dark/75">
                         <p class="truncate text-xs text-gold-text dark:text-gold-text-dark">{{ $row['label'] }}</p>
@@ -306,22 +306,22 @@
         </div>
 
         <div class="mb-4 flex gap-2 overflow-x-auto border-b border-black/5 dark:border-white/5">
-            <button type="button" data-map-tab="heatmap" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="heatmap" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('dashboard.map_tab_heatmap') }}
             </button>
-            <button type="button" data-map-tab="wilayah" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="wilayah" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('dashboard.map_tab_region_heatmap') }}
             </button>
-            <button type="button" data-map-tab="gereja" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="gereja" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('dashboard.map_tab_church') }}
             </button>
-            <button type="button" data-map-tab="personal" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="personal" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('common.personal') }}
             </button>
-            <button type="button" data-map-tab="institusi" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="institusi" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('common.institution') }}
             </button>
-            <button type="button" data-map-tab="gabungan" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="gabungan" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('common.combined') }}
             </button>
         </div>
