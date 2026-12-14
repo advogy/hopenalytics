@@ -5,6 +5,7 @@
     <style>
         @page { margin: 40px 40px 70px 40px; }
         body { font-family: Helvetica, Arial, sans-serif; color: #0f172a; font-size: 11px; }
+        .brand-eyebrow { font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; color: #1d3557; border-bottom: 2px solid #1d3557; padding-bottom: 6px; margin: 0 0 10px 0; }
         h1 { font-size: 18px; margin: 0 0 4px 0; }
         p.subtitle { color: #64748b; margin: 0 0 16px 0; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
@@ -21,6 +22,7 @@
     </style>
 </head>
 <body>
+    <p class="brand-eyebrow">{{ $currentBrand?->name ?? config('app.name') }}</p>
     <h1>{{ $dataset['title'] }}</h1>
     @if ($dataset['subtitle'])
         <p class="subtitle">{{ $dataset['subtitle'] }}</p>

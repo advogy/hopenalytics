@@ -23,7 +23,7 @@
     <meta http-equiv="refresh" content="90">
     <title>@yield('title') — {{ config('app.name') }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/hopenalytics-mark.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ $currentBrand?->logoUrl() ?: asset('images/hopenalytics-mark.svg') }}">
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -37,13 +37,13 @@
         #rank-list { scrollbar-width: none; }
     </style>
 </head>
-<body class="h-screen overflow-hidden bg-[#f8f4ec] font-sans text-slate-900 antialiased dark:bg-[#0b1728] dark:text-white">
+<body class="h-screen overflow-hidden bg-canvas font-sans text-slate-900 antialiased dark:bg-canvas-dark dark:text-white">
     @include('partials.platform-icon-sprite')
     <div class="mx-auto flex h-screen max-w-7xl flex-col px-6 py-6">
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/5 bg-white px-6 py-4 dark:border-white/5 dark:bg-[#0f1e33]">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/5 bg-white px-6 py-4 dark:border-white/5 dark:bg-slate-900">
             <div class="flex items-center gap-3">
                 <x-brand-mark class="h-10 w-10 text-blue-600 dark:text-[#f3ead9]" />
-                <span class="text-lg font-semibold">{{ config('app.name') }}</span>
+                <span class="text-lg font-semibold">{{ $currentBrand?->name ?? config('app.name') }}</span>
             </div>
 
             <div class="text-center">
@@ -55,7 +55,7 @@
                     id="theme-toggle"
                     type="button"
                     aria-label="{{ __('nav.toggle_theme') }}"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                     <x-icon name="sun" class="hidden h-4.5 w-4.5 dark:block" />
                     <x-icon name="moon" class="block h-4.5 w-4.5 dark:hidden" />
@@ -66,11 +66,11 @@
 
         <div class="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[300px_1fr]">
             <div class="space-y-4">
-                <div class="rounded-2xl border border-black/5 bg-white p-6 dark:border-white/5 dark:bg-[#0f1e33]">
+                <div class="rounded-2xl border border-black/5 bg-white p-6 dark:border-white/5 dark:bg-slate-900">
                     <p class="mb-1 text-5xl font-bold tabular-nums">{{ $totalEntities }}</p>
                     <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('presentation.registered', ['label' => $scope->labelCap()]) }}</p>
                 </div>
-                <div class="rounded-2xl border border-black/5 bg-white p-6 dark:border-white/5 dark:bg-[#0f1e33]">
+                <div class="rounded-2xl border border-black/5 bg-white p-6 dark:border-white/5 dark:bg-slate-900">
                     <p class="mb-1 text-5xl font-bold tabular-nums">{{ $totalSocials }}</p>
                     <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('presentation.connected_socials') }}</p>
                 </div>
@@ -79,7 +79,7 @@
                      filter uses (partials/searchable-select), auto-submitted on pick so it works
                      with a single click on a big screen; the 90s meta refresh above re-requests
                      the same URL, so the chosen filter survives every refresh. --}}
-                <form method="GET" id="presentation-filter" class="space-y-3 rounded-2xl border border-black/5 bg-white p-4 dark:border-white/5 dark:bg-[#0f1e33]">
+                <form method="GET" id="presentation-filter" class="space-y-3 rounded-2xl border border-black/5 bg-white p-4 dark:border-white/5 dark:bg-slate-900">
                     <div class="flex items-center justify-between">
                         <p class="text-sm font-semibold">{{ __('presentation.filter_title') }}</p>
                         @if ($filter['isActive'])
@@ -95,7 +95,7 @@
                             autocomplete="off"
                             placeholder="{{ __('entity.search_uni_placeholder') }}"
                             aria-label="{{ __('entity.search_uni_placeholder') }}"
-                            class="w-full rounded-lg border py-2 pr-9 pl-9 text-sm transition {{ $filter['selectedUnionId'] ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200' : 'border-black/10 bg-white text-slate-700 dark:border-white/10 dark:bg-[#0b1728] dark:text-slate-200' }}"
+                            class="w-full rounded-lg border py-2 pr-9 pl-9 text-sm transition {{ $filter['selectedUnionId'] ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200' : 'border-black/10 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-950 dark:text-slate-200' }}"
                         >
                         <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <ul data-searchable-select-list class="absolute left-0 top-full z-20 mt-1 hidden max-h-52 w-full overflow-y-auto rounded-lg border border-black/10 bg-white p-1 text-sm shadow-lg dark:border-white/10 dark:bg-slate-800"></ul>
@@ -109,14 +109,14 @@
                             autocomplete="off"
                             placeholder="{{ __('entity.search_daerah_placeholder') }}"
                             aria-label="{{ __('entity.search_daerah_placeholder') }}"
-                            class="w-full rounded-lg border py-2 pr-9 pl-9 text-sm transition {{ $filter['selectedConferenceId'] ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200' : 'border-black/10 bg-white text-slate-700 dark:border-white/10 dark:bg-[#0b1728] dark:text-slate-200' }}"
+                            class="w-full rounded-lg border py-2 pr-9 pl-9 text-sm transition {{ $filter['selectedConferenceId'] ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200' : 'border-black/10 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-950 dark:text-slate-200' }}"
                         >
                         <x-icon name="chevron-down" class="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <ul data-searchable-select-list class="absolute left-0 top-full z-20 mt-1 hidden max-h-52 w-full overflow-y-auto rounded-lg border border-black/10 bg-white p-1 text-sm shadow-lg dark:border-white/10 dark:bg-slate-800"></ul>
                     </div>
                 </form>
                 @yield('sidebarExtra')
-                <div class="rounded-2xl border border-black/5 bg-white p-4 text-sm text-slate-500 dark:border-white/5 dark:bg-[#0f1e33] dark:text-slate-400">
+                <div class="rounded-2xl border border-black/5 bg-white p-4 text-sm text-slate-500 dark:border-white/5 dark:bg-slate-900 dark:text-slate-400">
                     {{ __('presentation.data_as_of', ['date' => now('Asia/Jakarta')->translatedFormat('d M Y H:i')]) }}
                 </div>
             </div>

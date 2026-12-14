@@ -7,6 +7,9 @@
                     <table role="presentation" width="100%" style="max-width: 480px; background:#ffffff; border-radius: 16px; padding: 32px;">
                         <tr>
                             <td>
+                                <p style="margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid #1d3557; font-size:15px; font-weight:700; color:#1d3557;">
+                                    {{ config('app.name') }}
+                                </p>
                                 <p style="margin:0 0 16px; font-size:16px; color:#0f172a;">
                                     {{ __('admin_suggestions.mail_greeting', ['name' => $name]) }}
                                 </p>
@@ -21,7 +24,7 @@
                                 </p>
                                 <table role="presentation" cellpadding="0" cellspacing="0">
                                     <tr>
-                                        <td style="border-radius:10px; background:#2563eb;">
+                                        <td style="border-radius:10px; background:#1d3557;">
                                             <a href="{{ route('login') }}" style="display:inline-block; padding:12px 20px; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none;">
                                                 {{ __('admin_suggestions.mail_cta') }}
                                             </a>

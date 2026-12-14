@@ -15,7 +15,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>@yield('title', config('app.name'))</title>
 
-        <link rel="icon" type="image/svg+xml" href="{{ asset('images/hopenalytics-mark.svg') }}">
+        <link rel="icon" type="image/svg+xml" href="{{ $currentBrand?->logoUrl() ?: asset('images/hopenalytics-mark.svg') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -24,13 +24,13 @@
 
         @include('partials.searchable-select')
     </head>
-    <body class="flex min-h-screen flex-col items-center justify-center bg-[#f8f4ec] px-4 py-8 font-sans text-slate-900 antialiased dark:bg-[#16130f] dark:text-slate-100">
+    <body class="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-8 font-sans text-slate-900 antialiased dark:bg-canvas-dark dark:text-slate-100">
         @include('partials.platform-icon-sprite')
         @php $wide = $wide ?? false; @endphp
         <div class="w-full {{ $wide ? 'max-w-4xl' : 'max-w-sm' }}">
-            <a href="{{ route('churches.index') }}" class="mb-8 flex items-center justify-center gap-3 whitespace-nowrap">
+            <a href="{{ route('login') }}" class="mb-8 flex items-center justify-center gap-3 whitespace-nowrap">
                 <x-brand-mark class="h-16 w-16 text-blue-600 dark:text-[#f3ead9]" />
-                <span class="text-3xl font-semibold tracking-tight">{{ config('app.name') }}</span>
+                <span class="text-3xl font-semibold tracking-tight">{{ $currentBrand?->name ?? config('app.name') }}</span>
             </a>
 
             @if (session('status'))

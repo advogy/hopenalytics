@@ -67,7 +67,7 @@
                     href="{{ $entry['url'] }}" target="_blank" rel="noopener"
                     class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DF753A]/10 text-[#DF753A] dark:bg-[#DF753A]/20">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-600/10 text-violet-600 dark:bg-violet-600/20 dark:text-violet-400">
                         <x-icon name="{{ $entry['icon'] }}" class="h-5 w-5" />
                     </span>
                     {{ $entry['label'] }}
@@ -78,9 +78,10 @@
         <button
             type="button"
             data-cs-toggle
+            aria-expanded="false"
             aria-label="{{ __('common.customer_service') }}"
             title="{{ __('common.customer_service') }}"
-            class="flex h-14 w-14 items-center justify-center rounded-full bg-[#DF753A] text-white shadow-lg transition hover:bg-[#DF753A]/90"
+            class="flex h-14 w-14 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg transition hover:bg-violet-700"
         >
             <x-icon name="chat-bubble" class="h-6 w-6" />
         </button>
@@ -109,7 +110,8 @@
             window.addEventListener('scroll', toggleVisibility, { passive: true });
             toggleVisibility();
             backToTop.addEventListener('click', function () {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
             });
         }
 
@@ -120,11 +122,15 @@
 
             csToggle.addEventListener('click', function (e) {
                 e.stopPropagation();
-                csPanel.classList.toggle('hidden');
+                var isOpen = csPanel.classList.toggle('hidden') === false;
+                csToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             });
 
             document.addEventListener('click', function (e) {
-                if (!csWidget.contains(e.target)) csPanel.classList.add('hidden');
+                if (!csWidget.contains(e.target)) {
+                    csPanel.classList.add('hidden');
+                    csToggle.setAttribute('aria-expanded', 'false');
+                }
             });
         }
     })();
