@@ -48,6 +48,7 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
   - Updated `@theme` tokens to Stitch's warm ivory canvas (`#FFF8F2`), warm slate-espresso dark canvas (`#1B1200`), Deep Navy (`#061C3A` / `#1E3150`), and Warm Mustard Gold (`#E2B540` / `#FFF2DD`) accents.
   - Loaded `Mulish` (headings/KPIs), `Encode Sans` (body), and `Source Code Pro` (monospace `@handles` in `social-account-row.blade.php`) across `app`, `guest`, and `presentation` layouts.
   - Updated `tab-button`, `tab-link`, `stat-card`, `goal-card`, and `sidebar-nav` to use Warm Gold active underlines/badges and Deep Navy progress bars (leaving the Leaflet map theme for a later pass).
+  - Updated `resources/views/churches/index.blade.php` to match the Stitch Dashboard layout: scope pill badge in header, 2×2 Goals grid (`lg:grid-cols-2`), right-aligned `Church | Personal | Combined` toggle in the Growth header row, 4-column warm cream owner-type tiles under Total Social Accounts, and gold underline map tabs.
 
 ---
 
