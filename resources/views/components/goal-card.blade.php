@@ -17,7 +17,7 @@
 --}}
 <div class="min-w-0 rounded-2xl border border-black/5 bg-white p-5 shadow-sm dark:border-white/5 dark:bg-slate-900">
     <div class="flex items-center gap-4">
-        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-950/50 dark:text-blue-300">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-gold-text shadow-sm dark:bg-gold-soft-dark dark:text-gold-text-dark">
             <x-icon name="flag" class="h-5 w-5" />
         </span>
 
@@ -31,7 +31,7 @@
          a peer-sized element in the row instead of a thin sliver dwarfed by the bold numbers. --}}
     <div class="mt-4 flex flex-wrap items-center gap-4">
         <div class="relative h-8 min-w-[8rem] flex-1">
-            <div class="absolute inset-0 rounded-full bg-slate-100 dark:bg-slate-800"></div>
+            <div class="absolute inset-0 rounded-full bg-gold-soft dark:bg-gold-soft-dark"></div>
             <div
                 class="absolute inset-y-0 left-0 flex items-center justify-end rounded-full bg-blue-600 pr-3"
                 style="width: max(3.5rem, {{ $percent }}%)"

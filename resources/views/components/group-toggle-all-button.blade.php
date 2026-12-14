@@ -11,7 +11,7 @@
     data-group-toggle-all="{{ $scope }}"
     data-label-expand="{{ __('common.expand_all') }}"
     data-label-collapse="{{ __('common.collapse_all') }}"
-    class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed dark:border-white/10 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+    class="inline-flex items-center gap-1.5 rounded-full border border-gold-accent/30 bg-gold-soft px-3.5 py-1.5 text-sm font-medium text-gold-text shadow-sm transition hover:bg-gold-soft/80 disabled:cursor-not-allowed dark:bg-gold-soft-dark dark:text-gold-text-dark dark:hover:bg-gold-soft-dark/80"
 >
     {{ __('common.expand_all') }}
 </button>

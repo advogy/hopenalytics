@@ -7,6 +7,9 @@
                     <table role="presentation" width="100%" style="max-width: 480px; background:#ffffff; border-radius: 16px; padding: 32px;">
                         <tr>
                             <td>
+                                <p style="margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid #1d3557; font-size:15px; font-weight:700; color:#1d3557;">
+                                    {{ config('app.name') }}
+                                </p>
                                 <p style="margin:0 0 16px; font-size:16px; color:#0f172a;">
                                     {{ __('auth.otp_mail_greeting', ['name' => $name]) }}
                                 </p>

@@ -27,7 +27,7 @@ return [
     'stat_institutions' => 'Registered institutions',
     'stat_people' => 'Registered personal accounts',
     'stat_weekly_growth' => 'Growth this week',
-    'stat_weekly_growth_hint' => 'Total Followers/Subscribers gained by Churches and Personal accounts (combined across every platform) compared to last week.',
+    'stat_weekly_growth_hint' => 'Net followers gained across churches & personal accounts vs. last week.',
     'stat_needs_attention' => 'Accounts needing attention',
 
     'map_title' => 'Distribution Map',
@@ -50,7 +50,7 @@ return [
     'map_layer_topo' => 'Topographic (OpenTopoMap)',
     'map_layer_satellite' => 'Satellite (Esri)',
     'map_tab_heatmap' => 'Growth by Location',
-    'map_summary_heatmap' => ':count location(s) have weekly growth data (green = growing, red = declining); :noDataCount are shown in gray — no data yet (needs at least 2 weeks of tracking).',
+    'map_summary_heatmap' => ':count mapped with growth data; :noDataCount awaiting 2+ weeks of tracking.',
     'map_heatmap_legend_growth' => 'Growing',
     'map_heatmap_legend_decline' => 'Declining',
     'map_tab_region_heatmap' => 'Growth by Region',
@@ -59,10 +59,10 @@ return [
     'map_region_legend_no_data' => 'No data yet',
 
     'top_growth_title' => 'Top 5 Weekly Growth Score',
-    'top_growth_subtitle' => 'Composite score averaging weekly growth in :metrics.',
+    'top_growth_subtitle' => 'Avg. weekly growth across :metrics.',
     'bottom_growth_title' => 'Bottom 5 Growth Score',
-    'bottom_growth_subtitle' => 'Churches with the lowest weekly growth score — may need extra attention.',
-    'platform_score_subtitle' => 'Performance of each social platform, based on composite weekly growth score.',
+    'bottom_growth_subtitle' => 'Lowest weekly growth — may need support.',
+    'platform_score_subtitle' => 'Composite weekly growth by platform.',
     'reach_subtitle' => 'Highest growth across all platforms, this week',
     'reach_by_category_title' => 'Reach Comparison by Category',
     'views_subtitle' => 'Highest YouTube views growth, this week',
@@ -72,14 +72,14 @@ return [
     'shares_subtitle' => 'Highest share growth (TikTok/Facebook), this week',
 
     'distribution_channels' => 'Distribution Channels',
-    'distribution_channels_subtitle' => 'How reach (followers/subscribers) is spread across each social media platform.',
+    'distribution_channels_subtitle' => 'Reach share across platforms.',
     // The one dashboard.php scope_* label still actually used — reused by
     // ChurchDashboardController::index()'s $regionScopeLabel (goals.php has no institusi-level
     // label of its own, so this fills that one gap instead of duplicating a key into it).
     'scope_institusi' => 'Institution Level: :name',
     'level_institusi' => 'Institution Level',
     'stat_total_social_accounts' => 'Total social media accounts',
-    'owner_type_organisasi' => 'Division/Union/Conference',
+    'owner_type_organisasi' => 'Entities',
     'owner_type_gereja' => 'Church',
     'owner_type_institusi' => 'Institution',
     'owner_type_personal' => 'Personal',

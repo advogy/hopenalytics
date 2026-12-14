@@ -13,11 +13,11 @@
         <x-platform-icon :platform="$social->platform" class="h-6 w-6 shrink-0" />
         <div class="min-w-0">
             @if ($externalUrl)
-                <a href="{{ $externalUrl }}" target="_blank" rel="noopener" class="truncate font-medium hover:text-blue-600 dark:hover:text-blue-400">
+                <a href="{{ $externalUrl }}" target="_blank" rel="noopener" class="truncate font-mono text-xs font-medium hover:text-blue-600 dark:hover:text-blue-400">
                     {{ $social->display_handle }}
                 </a>
             @else
-                <p class="truncate font-medium">{{ $social->display_handle }}</p>
+                <p class="truncate font-mono text-xs font-medium">{{ $social->display_handle }}</p>
             @endif
         </div>
         @unless ($social->is_auto_fetch)

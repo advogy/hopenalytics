@@ -22,32 +22,16 @@ class ChurchRefreshController extends Controller
      */
     public function all(Request $request): RedirectResponse|JsonResponse
     {
-        ChurchSocial::disableAutoFetchForMissingFacebookProfileUrl();
+        $socials = $this->readySocialsQuery($request)->get();
 
-        $socials = ChurchSocial::query()
-            ->where('is_active', true)
-            ->where('is_auto_fetch', true)
-            ->ownerActive()
-            ->consentGranted()
-            ->readyToFetch()
-            ->visibleTo($request->user())
-            ->get();
-
-        // Group Apify runs first (see PrefetchSocialStats): queued ahead of the accounts' own
-        // jobs, so most accounts find their result ready instead of each starting a run.
-        $delaySeconds = 0;
-        $jobs = PrefetchSocialStats::jobsFor($socials);
-
-        foreach ($socials as $social) {
-            $jobs[] = (new FetchSingleChurchData($social))->delay(now()->addSeconds($delaySeconds));
-            $delaySeconds += 3;
+        if ($socials->isEmpty()) {
+            return $request->wantsJson()
+                ? response()->json(['batchId' => null, 'total' => 0])
+                : back()->with('status', __('dashboard.refresh_started', ['count' => 0]));
         }
 
-        // allowFailures() is required — without it, Laravel cancels the *entire* batch the
-        // moment any single account fails (e.g. one broken TikTok handle), silently skipping
-        // every other account that hadn't run yet. finally() is required too — see its own doc
-        // comment on markFinishedWhenAllJobsRan().
-        $batch = Bus::batch($jobs)->name('refresh-socials')->allowFailures()->finally($this->markFinishedWhenAllJobsRan())->dispatch();
+        // allowFailures() prevents one broken handle from cancelling the whole batch.
+        $batch = $this->dispatchSocialBatch($socials, 'refresh-socials');
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -61,35 +45,38 @@ class ChurchRefreshController extends Controller
 
     /**
      * Queue a refresh for just one Union's worth of accounts — Monitoring Antrean's "Fetch
-     * per Uni" section, per the user's explicit call: the global refresh above can take a long
-     * time (dozens/hundreds of accounts, 3s apart each), so this lets an admin fetch one Union
-     * at a time instead of waiting on the whole thing. Named uniquely per Union
-     * ("refresh-uni-{id}") rather than the shared 'refresh-socials' name all() uses, so
-     * QueueMonitorController::index() can look up each Union's own last-finished batch
-     * independently (see its own doc comment) without the two mechanisms colliding — a global
-     * refresh and several per-Union refreshes can all be in flight at once, each tracked by its
-     * own batch id.
+     * per Uni" section. Named uniquely per Union ("refresh-uni-{id}") so QueueMonitorController
+     * can look up each Union's own last-finished batch independently.
      */
     public function union(Request $request, Union $union): RedirectResponse
     {
-        ChurchSocial::disableAutoFetchForMissingFacebookProfileUrl();
-
-        $socials = ChurchSocial::query()
-            ->where('is_active', true)
-            ->where('is_auto_fetch', true)
-            ->ownerActive()
-            ->consentGranted()
-            ->readyToFetch()
-            ->visibleTo($request->user())
-            ->inUnion($union->id)
-            ->get();
+        $socials = $this->readySocialsQuery($request)->inUnion($union->id)->get();
 
         if ($socials->isEmpty()) {
             return back()->with('error', __('queue.refresh_union_empty', ['union' => $union->name]));
         }
 
-        // Group Apify runs first (see PrefetchSocialStats): queued ahead of the accounts' own
-        // jobs, so most accounts find their result ready instead of each starting a run.
+        $this->dispatchSocialBatch($socials, 'refresh-uni-'.$union->id);
+
+        return back()->with('status', __('queue.refresh_union_started', ['union' => $union->name, 'count' => $socials->count()]));
+    }
+
+    private function readySocialsQuery(Request $request)
+    {
+        ChurchSocial::disableAutoFetchForMissingFacebookProfileUrl();
+
+        return ChurchSocial::query()
+            ->where('is_active', true)
+            ->where('is_auto_fetch', true)
+            ->ownerActive()
+            ->consentGranted()
+            ->readyToFetch()
+            ->visibleTo($request->user());
+    }
+
+    private function dispatchSocialBatch($socials, string $batchName)
+    {
+        // Group Apify runs first (see PrefetchSocialStats) so most accounts find their result ready.
         $delaySeconds = 0;
         $jobs = PrefetchSocialStats::jobsFor($socials);
 
@@ -98,9 +85,7 @@ class ChurchRefreshController extends Controller
             $delaySeconds += 3;
         }
 
-        Bus::batch($jobs)->name('refresh-uni-'.$union->id)->allowFailures()->finally($this->markFinishedWhenAllJobsRan())->dispatch();
-
-        return back()->with('status', __('queue.refresh_union_started', ['union' => $union->name, 'count' => $socials->count()]));
+        return Bus::batch($jobs)->name($batchName)->allowFailures()->finally($this->markFinishedWhenAllJobsRan())->dispatch();
     }
 
     /**

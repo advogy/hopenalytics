@@ -27,7 +27,7 @@ return [
     'stat_institutions' => 'Institusi terdaftar',
     'stat_people' => 'Personal terdaftar',
     'stat_weekly_growth' => 'Pertumbuhan minggu ini',
-    'stat_weekly_growth_hint' => 'Total penambahan followers/subscribers Gereja dan Personal (gabungan semua platform) dibanding minggu lalu.',
+    'stat_weekly_growth_hint' => 'Penambahan followers Gereja & Personal dibanding minggu lalu.',
     'stat_needs_attention' => 'Akun perlu perhatian',
 
     'map_title' => 'Peta Persebaran',
@@ -50,7 +50,7 @@ return [
     'map_layer_topo' => 'Topografi (OpenTopoMap)',
     'map_layer_satellite' => 'Satelit (Esri)',
     'map_tab_heatmap' => 'Pertumbuhan per Lokasi',
-    'map_summary_heatmap' => ':count lokasi punya data pertumbuhan mingguan (hijau = tumbuh, merah = menurun); :noDataCount ditandai abu-abu karena belum punya data (butuh minimal 2 minggu pencatatan).',
+    'map_summary_heatmap' => ':count lokasi punya data pertumbuhan; :noDataCount menunggu minimal 2 minggu data.',
     'map_heatmap_legend_growth' => 'Tumbuh',
     'map_heatmap_legend_decline' => 'Menurun',
     'map_tab_region_heatmap' => 'Pertumbuhan per Wilayah',
@@ -59,10 +59,10 @@ return [
     'map_region_legend_no_data' => 'Belum ada data',
 
     'top_growth_title' => 'Top 5 Skor Pertumbuhan Mingguan',
-    'top_growth_subtitle' => 'Skor komposit rata-rata pertumbuhan :metrics, minggu ini.',
+    'top_growth_subtitle' => 'Rata-rata pertumbuhan mingguan :metrics.',
     'bottom_growth_title' => '5 Skor Pertumbuhan Terendah',
-    'bottom_growth_subtitle' => 'Gereja dengan skor pertumbuhan mingguan terendah — perlu perhatian lebih.',
-    'platform_score_subtitle' => 'Performa tiap platform media sosial, berdasarkan skor komposit pertumbuhan mingguan.',
+    'bottom_growth_subtitle' => 'Pertumbuhan mingguan terendah — perlu dukungan.',
+    'platform_score_subtitle' => 'Skor komposit pertumbuhan mingguan per platform.',
     'reach_subtitle' => 'Pertumbuhan tertinggi semua platform, minggu ini',
     'reach_by_category_title' => 'Perbandingan Jangkauan per Kategori',
     'views_subtitle' => 'Pertumbuhan views YouTube tertinggi, minggu ini',
@@ -72,14 +72,14 @@ return [
     'shares_subtitle' => 'Pertumbuhan share tertinggi (TikTok/Facebook), minggu ini',
 
     'distribution_channels' => 'Distribusi Platform',
-    'distribution_channels_subtitle' => 'Sebaran jangkauan (followers/subscriber) di tiap platform media sosial.',
+    'distribution_channels_subtitle' => 'Porsi jangkauan di tiap platform.',
     // The one dashboard.php scope_* label still actually used — reused by
     // ChurchDashboardController::index()'s $regionScopeLabel (goals.php has no institusi-level
     // label of its own, so this fills that one gap instead of duplicating a key into it).
     'scope_institusi' => 'Level Institusi: :name',
     'level_institusi' => 'Level Institusi',
     'stat_total_social_accounts' => 'Total akun media sosial',
-    'owner_type_organisasi' => 'Divisi/Uni/Daerah',
+    'owner_type_organisasi' => 'Entitas',
     'owner_type_gereja' => 'Gereja',
     'owner_type_institusi' => 'Institusi',
     'owner_type_personal' => 'Personal',

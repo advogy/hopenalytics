@@ -107,110 +107,122 @@ class AccountController extends Controller
         // looking at when they click it. appends(['tab' => ...]) forces each paginator's own
         // links to always point back to its own tab, regardless of what was in the URL when
         // the page was first rendered.
-        $divisions = Division::withCount(['unions', 'users'])
-            ->with('users:id,name,role,division_id')
-            ->visibleTo($request->user())
-            ->when($searchDivisi, fn ($q) => $q->where('name', 'like', "%{$searchDivisi}%"))
-            ->tap(fn ($q) => $this->applyNameOrStatusSort($q, $sortDivisi))
-            ->paginate(30, ['*'], 'divisi_page')
-            ->withQueryString()
-            ->appends(['tab' => 'divisi']);
+        $divisions = $activeTab === 'divisi'
+            ? Division::withCount(['unions', 'users'])
+                ->with('users:id,name,role,division_id')
+                ->visibleTo($request->user())
+                ->when($searchDivisi, fn ($q) => $q->where('name', 'like', "%{$searchDivisi}%"))
+                ->tap(fn ($q) => $this->applyNameOrStatusSort($q, $sortDivisi))
+                ->paginate(30, ['*'], 'divisi_page')
+                ->withQueryString()
+                ->appends(['tab' => 'divisi'])
+            : collect();
 
-        $unions = Union::withCount(['conferences', 'people', 'users'])
-            ->with('users:id,name,role,union_id', 'division')
-            ->visibleTo($request->user())
-            ->when($searchUni, fn ($q) => $q->where('name', 'like', "%{$searchUni}%"))
-            ->when($selectedDivisionIdUni, fn ($q) => $q->where('division_id', $selectedDivisionIdUni))
-            ->tap(fn ($q) => match ($sortUni) {
-                'division_asc' => $q->orderBy(Division::select('name')->whereColumn('divisions.id', 'unions.division_id'))->orderBy('name'),
-                'division_desc' => $q->orderByDesc(Division::select('name')->whereColumn('divisions.id', 'unions.division_id'))->orderBy('name'),
-                default => $this->applyNameOrStatusSort($q, $sortUni),
-            })
-            ->paginate(30, ['*'], 'uni_page')
-            ->withQueryString()
-            ->appends(['tab' => 'uni']);
+        $unions = $activeTab === 'uni'
+            ? Union::withCount(['conferences', 'people', 'users'])
+                ->with('users:id,name,role,union_id', 'division')
+                ->visibleTo($request->user())
+                ->when($searchUni, fn ($q) => $q->where('name', 'like', "%{$searchUni}%"))
+                ->when($selectedDivisionIdUni, fn ($q) => $q->where('division_id', $selectedDivisionIdUni))
+                ->tap(fn ($q) => match ($sortUni) {
+                    'division_asc' => $q->orderBy(Division::select('name')->whereColumn('divisions.id', 'unions.division_id'))->orderBy('name'),
+                    'division_desc' => $q->orderByDesc(Division::select('name')->whereColumn('divisions.id', 'unions.division_id'))->orderBy('name'),
+                    default => $this->applyNameOrStatusSort($q, $sortUni),
+                })
+                ->paginate(30, ['*'], 'uni_page')
+                ->withQueryString()
+                ->appends(['tab' => 'uni'])
+            : collect();
 
-        $conferences = Conference::with('union', 'users:id,name,role,conference_id')->withCount(['churches', 'people', 'users'])
-            ->visibleTo($request->user())
-            ->when($searchDaerah, fn ($q) => $q->where('name', 'like', "%{$searchDaerah}%"))
-            ->when($selectedUnionIdDaerah, fn ($q) => $q->where('union_id', $selectedUnionIdDaerah))
-            ->tap(fn ($q) => match ($sortDaerah) {
-                'name_desc' => $q->orderByDesc('name'),
-                'union_asc' => $q->orderBy(Union::select('name')->whereColumn('unions.id', 'conferences.union_id'))->orderBy('name'),
-                'union_desc' => $q->orderByDesc(Union::select('name')->whereColumn('unions.id', 'conferences.union_id'))->orderBy('name'),
-                'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
-                'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->paginate(30, ['*'], 'daerah_page')
-            ->withQueryString()
-            ->appends(['tab' => 'daerah']);
+        $conferences = $activeTab === 'daerah'
+            ? Conference::with('union', 'users:id,name,role,conference_id')->withCount(['churches', 'people', 'users'])
+                ->visibleTo($request->user())
+                ->when($searchDaerah, fn ($q) => $q->where('name', 'like', "%{$searchDaerah}%"))
+                ->when($selectedUnionIdDaerah, fn ($q) => $q->where('union_id', $selectedUnionIdDaerah))
+                ->tap(fn ($q) => match ($sortDaerah) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'union_asc' => $q->orderBy(Union::select('name')->whereColumn('unions.id', 'conferences.union_id'))->orderBy('name'),
+                    'union_desc' => $q->orderByDesc(Union::select('name')->whereColumn('unions.id', 'conferences.union_id'))->orderBy('name'),
+                    'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
+                    'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->paginate(30, ['*'], 'daerah_page')
+                ->withQueryString()
+                ->appends(['tab' => 'daerah'])
+            : collect();
 
         // No is_active filter here (unlike the rest of the app's church queries): this is the
         // management view, so a deactivated church still needs to show up — otherwise there'd
         // be no way to find it again and toggle it back on.
-        $churches = Church::with('conference.union', 'users:id,name,role,church_id')->withCount('users')
-            ->visibleTo($request->user())
-            ->when($searchGereja, fn ($q) => $q->where('name', 'like', "%{$searchGereja}%"))
-            ->tap($applyChurchRegionFilter)
-            ->tap(fn ($q) => match ($sortGereja) {
-                'name_desc' => $q->orderByDesc('name'),
-                'city_asc' => $q->orderBy('city')->orderBy('name'),
-                'city_desc' => $q->orderByDesc('city')->orderBy('name'),
-                'daerah_asc' => $q->orderBy(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
-                'daerah_desc' => $q->orderByDesc(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
-                'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
-                'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->paginate(30, ['*'], 'gereja_page')
-            ->withQueryString()
-            ->appends(['tab' => 'gereja']);
+        $churches = $activeTab === 'gereja'
+            ? Church::with('conference.union', 'users:id,name,role,church_id')->withCount('users')
+                ->visibleTo($request->user())
+                ->when($searchGereja, fn ($q) => $q->where('name', 'like', "%{$searchGereja}%"))
+                ->tap($applyChurchRegionFilter)
+                ->tap(fn ($q) => match ($sortGereja) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'city_asc' => $q->orderBy('city')->orderBy('name'),
+                    'city_desc' => $q->orderByDesc('city')->orderBy('name'),
+                    'daerah_asc' => $q->orderBy(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
+                    'daerah_desc' => $q->orderByDesc(Conference::select('name')->whereColumn('conferences.id', 'churches.conference_id'))->orderBy('name'),
+                    'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
+                    'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->paginate(30, ['*'], 'gereja_page')
+                ->withQueryString()
+                ->appends(['tab' => 'gereja'])
+            : collect();
 
-        $institutions = Institution::with('conference.union', 'union', 'users:id,name,role,institution_id')->withCount('users')
-            ->manageableBy($request->user())
-            ->when($searchInstitusi, fn ($q) => $q->where('name', 'like', "%{$searchInstitusi}%"))
-            ->tap($applyInstitutionRegionFilter)
-            ->tap(fn ($q) => match ($sortInstitusi) {
-                'name_desc' => $q->orderByDesc('name'),
-                'region_asc' => $q->orderBy($this->institutionRegionOrderExpression())->orderBy('name'),
-                'region_desc' => $q->orderByDesc($this->institutionRegionOrderExpression())->orderBy('name'),
-                'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
-                'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->paginate(30, ['*'], 'institusi_page')
-            ->withQueryString()
-            ->appends(['tab' => 'institusi']);
+        $institutions = $activeTab === 'institusi'
+            ? Institution::with('conference.union', 'union', 'users:id,name,role,institution_id')->withCount('users')
+                ->manageableBy($request->user())
+                ->when($searchInstitusi, fn ($q) => $q->where('name', 'like', "%{$searchInstitusi}%"))
+                ->tap($applyInstitutionRegionFilter)
+                ->tap(fn ($q) => match ($sortInstitusi) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'region_asc' => $q->orderBy($this->institutionRegionOrderExpression())->orderBy('name'),
+                    'region_desc' => $q->orderByDesc($this->institutionRegionOrderExpression())->orderBy('name'),
+                    'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
+                    'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->paginate(30, ['*'], 'institusi_page')
+                ->withQueryString()
+                ->appends(['tab' => 'institusi'])
+            : collect();
 
         // Ported verbatim from the old PersonController::index() — region-scoped like the
         // other four tabs (unlike the public directory), and searches name OR city (the other
         // tabs only search name; Person's search kept its own broader shape on the move).
-        $people = Person::with(['union', 'conference.union', 'user:id,name'])
-            // "Delete" on a social account only deactivates it (see ChurchSocialController::
-            // destroy()'s doc comment) rather than removing the row, so an unfiltered count here
-            // would keep counting deleted accounts — showing a number that disagrees with what
-            // the account list itself displays once you click through.
-            ->withCount(['socials' => fn ($q) => $q->where('is_active', true)])
-            ->visibleTo($request->user())
-            ->when($searchPersonal, fn ($q) => $q->where(fn ($q2) => $q2
-                ->where('name', 'like', "%{$searchPersonal}%")
-                ->orWhere('city', 'like', "%{$searchPersonal}%"),
-            ))
-            ->tap($applyPersonRegionFilter)
-            ->tap(fn ($q) => match ($sortPersonal) {
-                'name_desc' => $q->orderByDesc('name'),
-                'city_asc' => $q->orderBy('city')->orderBy('name'),
-                'city_desc' => $q->orderByDesc('city')->orderBy('name'),
-                'scope_asc' => $q->orderBy($this->personScopeOrderExpression())->orderBy('name'),
-                'scope_desc' => $q->orderByDesc($this->personScopeOrderExpression())->orderBy('name'),
-                'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
-                'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
-                default => $q->orderBy('name'),
-            })
-            ->paginate(30, ['*'], 'personal_page')
-            ->withQueryString()
-            ->appends(['tab' => 'personal']);
+        $people = $activeTab === 'personal'
+            ? Person::with(['union', 'conference.union', 'user:id,name'])
+                // "Delete" on a social account only deactivates it (see ChurchSocialController::
+                // destroy()'s doc comment) rather than removing the row, so an unfiltered count here
+                // would keep counting deleted accounts — showing a number that disagrees with what
+                // the account list itself displays once you click through.
+                ->withCount(['socials' => fn ($q) => $q->where('is_active', true)])
+                ->visibleTo($request->user())
+                ->when($searchPersonal, fn ($q) => $q->where(fn ($q2) => $q2
+                    ->where('name', 'like', "%{$searchPersonal}%")
+                    ->orWhere('city', 'like', "%{$searchPersonal}%"),
+                ))
+                ->tap($applyPersonRegionFilter)
+                ->tap(fn ($q) => match ($sortPersonal) {
+                    'name_desc' => $q->orderByDesc('name'),
+                    'city_asc' => $q->orderBy('city')->orderBy('name'),
+                    'city_desc' => $q->orderByDesc('city')->orderBy('name'),
+                    'scope_asc' => $q->orderBy($this->personScopeOrderExpression())->orderBy('name'),
+                    'scope_desc' => $q->orderByDesc($this->personScopeOrderExpression())->orderBy('name'),
+                    'status_active' => $q->orderByDesc('is_active')->orderBy('name'),
+                    'status_inactive' => $q->orderBy('is_active')->orderBy('name'),
+                    default => $q->orderBy('name'),
+                })
+                ->paginate(30, ['*'], 'personal_page')
+                ->withQueryString()
+                ->appends(['tab' => 'personal'])
+            : collect();
 
         $accountsNeedingAttention = $this->accountsNeedingAttentionQuery()->count();
         $autoFetchAccountsCount = $this->autoFetchAccountsQuery()->count();

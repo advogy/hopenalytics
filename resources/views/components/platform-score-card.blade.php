@@ -17,6 +17,30 @@
 
     @if ($rows->isEmpty())
         <x-empty-state variant="inline">{{ __('common.no_growth_data') }}</x-empty-state>
+    @elseif (! $showMetrics)
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            @foreach ($rows as $row)
+                @php $platform = $row['platform']; $score = $row['score']; @endphp
+                <a
+                    href="{{ $scope->platformComparisonUrl(['platform' => $platform]) }}"
+                    class="flex items-center justify-between gap-3 rounded-xl bg-gold-soft/75 px-3.5 py-3 transition hover:bg-gold-soft dark:bg-gold-soft-dark/75 dark:hover:bg-gold-soft-dark"
+                >
+                    <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $platformLabels[$platform] }}</p>
+                        <p class="truncate text-xs text-slate-500 dark:text-slate-400">
+                            {{ __('comparison.accounts_count', ['count' => $row['accountCount']]) }}
+                        </p>
+                    </div>
+                    @if ($score === null)
+                        <span class="shrink-0 text-xs text-slate-400 dark:text-slate-500">{{ __('common.no_data_yet') }}</span>
+                    @else
+                        <span class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums {{ $score > 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : ($score < 0 ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400') }}">
+                            {{ $score > 0 ? '+' : '' }}{{ number_format($score, 1) }}%
+                        </span>
+                    @endif
+                </a>
+            @endforeach
+        </div>
     @else
         <div class="divide-y divide-slate-100 dark:divide-slate-800">
             @foreach ($rows as $i => $row)

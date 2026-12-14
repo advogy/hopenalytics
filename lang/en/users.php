@@ -64,7 +64,7 @@ return [
     'change_region_none_current' => 'None',
 
     'trashed_title' => 'Deleted Users',
-    'trashed_subtitle' => 'Accounts that have been "deleted" (soft delete) — this row still exists in the database and may still concern an old assignment. Restore if deleted by mistake, or permanently delete to fully clean it up.',
+    'trashed_subtitle' => 'Soft-deleted accounts. Restore or permanently purge them here.',
     'no_trashed' => 'No deleted users.',
     'col_deleted_at' => 'Deleted At',
     'restore' => 'Restore',
@@ -73,7 +73,7 @@ return [
 
     'edit_title' => 'Edit User Account',
     'edit_name_label' => 'Account Name',
-    'edit_name_hint' => 'This account\'s login/display name. Different from their Personal profile name (Account Directory), which is edited separately via Manage Accounts.',
+    'edit_name_hint' => 'Login display name (separate from their Personal profile name).',
 
     'this_is_you' => 'This is your account',
 
@@ -110,7 +110,7 @@ return [
     'otp_resent_bulk' => ':count of :total OTP(s) resent successfully.',
     'otp_resend_bulk_none' => 'None of the selected accounts are still pending verification.',
     'churches_title' => 'Managed Churches',
-    'churches_intro' => 'A church admin can manage more than one church, for example when serving at two churches. The main church is changed through Change Region.',
+    'churches_intro' => 'Assign extra churches to a church admin. Change their main church under Change Region.',
     'churches_main' => 'Main church',
     'churches_main_hint' => 'The main church is changed or released through Change Region.',
     'churches_main_hint_short' => 'Main',
@@ -121,4 +121,9 @@ return [
     'churches_none_left' => 'This account already manages every church in your region.',
     'church_added' => ':church was added to the churches :name manages.',
     'church_removed' => ':church was removed from the churches :name manages.',
+    'view_ui' => 'View UI as this user',
+    'impersonating_started' => 'Now viewing the UI as :name.',
+    'impersonating_stopped' => 'Returned to your own account.',
+    'impersonating_banner' => 'Viewing UI as :name',
+    'impersonate_exit' => 'Return to My Account',
 ];

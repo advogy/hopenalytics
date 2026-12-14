@@ -14,7 +14,7 @@
 <tr class="align-top hover:bg-slate-50 dark:hover:bg-slate-800/40" @if ($ancestors ?? null) data-group-ancestors="{{ $ancestors }}" @endif>
     <td class="{{ $namePaddingClass }} pr-4 py-3">
         <div class="flex items-center gap-3">
-            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f7cd9a] text-xs font-bold text-blue-600 dark:bg-violet-950/60 dark:text-[#f7cd9a]">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-soft text-xs font-bold text-gold-text dark:bg-gold-soft-dark dark:text-gold-text-dark">
                 {{ mb_substr($institution->name, 0, 1) }}
             </span>
             <p class="min-w-0 font-medium">{{ $institution->name }}</p>
@@ -28,12 +28,12 @@
                     @if ($externalUrl)
                         <a href="{{ $externalUrl }}" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-blue-600 dark:hover:text-blue-400">
                             <x-platform-icon :platform="$social->platform" class="h-4.5 w-4.5" />
-                            <span>{{ $social->display_handle }}</span>
+                            <span class="font-mono text-xs">{{ $social->display_handle }}</span>
                         </a>
                     @else
                         <span class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                             <x-platform-icon :platform="$social->platform" class="h-4.5 w-4.5" />
-                            <span>{{ $social->display_handle }}</span>
+                            <span class="font-mono text-xs">{{ $social->display_handle }}</span>
                         </span>
                     @endif
                     @unless ($social->is_auto_fetch || $social->platform === \App\Enums\SocialPlatform::Facebook)

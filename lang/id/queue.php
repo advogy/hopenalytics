@@ -22,7 +22,7 @@ return [
     'clear_queue_confirm' => 'Bersihkan semua job tertunda pada antrean ":queue"? Data yang belum diproses akan hilang dan tidak bisa dikembalikan.',
 
     'fetch_uni_title' => 'Ambil Data per Uni',
-    'fetch_uni_subtitle' => 'Ambil data lebih cepat untuk satu Uni saja, tanpa menunggu refresh global (semua akun) selesai.',
+    'fetch_uni_subtitle' => 'Ambil data untuk satu Uni tanpa menunggu batch penuh.',
     'fetch_uni_col_union' => 'Uni',
     'fetch_uni_col_accounts' => 'Jumlah Akun',
     'fetch_uni_col_last_fetched' => 'Terakhir Diambil',

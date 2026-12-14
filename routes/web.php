@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ConferenceController;
 use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\EmailBroadcastController;
 use App\Http\Controllers\Admin\HashtagController;
+use App\Http\Controllers\Admin\ImpersonateController;
 use App\Http\Controllers\Admin\InstitutionController;
 use App\Http\Controllers\Admin\OrganizationSocialController;
 use App\Http\Controllers\Admin\UnionController;
@@ -96,6 +97,7 @@ Route::view('/syarat-layanan', 'terms-of-service')->name('terms-of-service');
 
 Route::middleware(['auth', 'verified', RedirectUnassignedMembers::class])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/impersonate/stop', [ImpersonateController::class, 'stop'])->name('impersonate.stop');
     Route::get('/dashboard', [MyAccountController::class, 'index'])->name('akun-saya');
 
     Route::get('/lengkapi-profil', [CompleteProfileController::class, 'show'])->name('profile.complete');
@@ -383,6 +385,7 @@ Route::middleware(['auth', 'verified', RedirectUnassignedMembers::class])->group
         Route::post('/deactivate-bulk', [UserAssignmentController::class, 'deactivateBulk'])->name('deactivate-bulk');
         Route::post('/destroy-bulk', [UserAssignmentController::class, 'destroyBulk'])->name('destroy-bulk');
         Route::post('/resend-otp-bulk', [UserAssignmentController::class, 'resendOtpBulk'])->name('resend-otp-bulk');
+        Route::post('/{target}/impersonate', [ImpersonateController::class, 'start'])->name('impersonate')->middleware('can:impersonate,target');
     });
 
     Route::middleware('can:manage-deleted-users')->prefix('admin/users')->name('admin.users.')->group(function () {

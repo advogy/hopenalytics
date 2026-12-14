@@ -125,6 +125,18 @@ class UserPolicy
         return $this->manageable($actor, $target);
     }
 
+    /**
+     * Global-tier UI preview ("View As User"): SuperAdmin can preview any verified active
+     * user; Admin Global can preview any verified active user below the Global tier.
+     */
+    public function impersonate(User $actor, User $target): bool
+    {
+        return ($actor->role?->hasGlobalAccess() ?? false)
+            && $target->hasVerifiedEmail()
+            && $target->is_active
+            && $this->manageable($actor, $target);
+    }
+
     private function manageable(User $actor, User $target): bool
     {
         if ($actor->is($target)) {

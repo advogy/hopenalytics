@@ -11,8 +11,8 @@
     pill to stretch and share a row evenly (e.g. Kelola Akun's Daerah tab, filtering by Uni).
 --}}
 @php
-    $wrapperClass ??= 'w-full sm:w-auto';
-    $inputWidthClass ??= 'w-full sm:w-56';
+    $wrapperClass ??= 'w-full sm:flex-1 sm:min-w-[210px]';
+    $inputWidthClass ??= 'w-full';
 @endphp
 <div class="relative {{ $wrapperClass }}" data-searchable-select data-{{ $prefix }}-entity>
     <x-icon name="{{ $icon }}" class="pointer-events-none absolute top-1/2 left-3.5 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />

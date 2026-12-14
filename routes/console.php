@@ -3,14 +3,9 @@
 use App\Models\AppSetting;
 use App\Models\AuditLog;
 use App\Models\LoginLog;
-use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Schema;
-
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
 
 // This file is loaded on every artisan command, including the very first `migrate` on a brand
 // new database — before that command creates app_settings, querying it here would throw and
@@ -27,7 +22,7 @@ if (Schema::hasTable('app_settings')) {
             ->name('church-stats:fetch-all')
             ->weeklyOn($settings->auto_fetch_day, $settings->auto_fetch_time)
             ->timezone('Asia/Jakarta')
-            ->withoutOverlapping()
+            ->withoutOverlapping(30)
             ->onOneServer();
     }
 }
@@ -49,7 +44,7 @@ if (Schema::hasTable('app_settings')) {
 Schedule::call(fn () => Artisan::call('queue:work', ['--stop-when-empty' => true, '--tries' => 3, '--max-time' => 50]))
     ->name('queue:work')
     ->everyMinute()
-    ->withoutOverlapping()
+    ->withoutOverlapping(5)
     ->onOneServer();
 
 // Retention for the Log Audit page's two tables — see AuditLog/LoginLog::RETENTION_MONTHS

@@ -19,7 +19,7 @@
         {{ __('auth.onboarding_step', ['current' => $step, 'total' => count($steps)]) }}
     </p>
 
-    <nav class="mb-6 flex items-center gap-2 pr-12" aria-label="{{ __('auth.onboarding_step', ['current' => $step, 'total' => count($steps)]) }}">
+    <nav class="mb-6 flex items-center gap-2 pr-14" aria-label="{{ __('auth.onboarding_step', ['current' => $step, 'total' => count($steps)]) }}">
         @foreach ($steps as $number => $info)
             @if ($number > 1)
                 <span class="h-px flex-1 bg-black/10 dark:bg-white/10" aria-hidden="true"></span>

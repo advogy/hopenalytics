@@ -18,18 +18,18 @@ return [
     'days' => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
 
     'cs_title' => 'Global Coordinator',
-    'cs_subtitle' => 'This number and link are the default used by the Customer Service button in the bottom-right corner of every page — used for anyone whose Union hasn\'t set its own Union Coordinator (configured via Manage Accounts → Union).',
+    'cs_subtitle' => 'Default Customer Service link shown when a Union hasn\'t set its own.',
     'cs_whatsapp_number' => 'Global Coordinator WhatsApp Number',
     'cs_whatsapp_number_hint' => 'International format, no "+" or leading 0, e.g. 628123456789. Leave blank to hide this link.',
     'bulk_email_delay_seconds' => 'Delay Between Bulk Emails (seconds)',
-    'bulk_email_delay_seconds_hint' => 'Spacing between each individual send when "Send Email to All Accounts" is used, so it doesn\'t exceed your hosting/SMTP provider\'s own sending limit. A larger number means slower but safer delivery. Check your Hostinger sending limit before changing this value.',
+    'bulk_email_delay_seconds_hint' => 'Delay between emails during a bulk send to stay within your SMTP rate limit.',
     'cs_groups' => 'Global Chat Groups',
     'cs_groups_hint' => 'WhatsApp/Messenger group(s) used as the default — more than one is fine. Leave empty to not show a group link at all.',
     'group_link_placeholder' => 'https://chat.whatsapp.com/… or https://m.me/…',
     'add_group' => 'Add Group',
 
     'union_coordinators_title' => 'Per-Union Coordinators',
-    'union_coordinators_subtitle' => 'Each Union can have its own WhatsApp coordinator and chat group(s), usually filled in by that Union\'s own Admin via Manage Accounts → Union — but it can also be set or changed directly from here. A Union with nothing set uses the Global Coordinator above instead.',
+    'union_coordinators_subtitle' => 'Per-Union WhatsApp coordinator and group links (falls back to Global Coordinator).',
     'union_col_name' => 'Union',
     'union_col_whatsapp' => 'WhatsApp Number',
     'union_col_group_link' => 'Chat Group(s)',
@@ -37,7 +37,7 @@ return [
     'union_coordinator_none' => 'No active Unions yet.',
 
     'apify_title' => 'API Credentials & Weekly Auto-Fetch',
-    'apify_subtitle' => 'Instagram, TikTok, Facebook, X, and Threads are fetched through a paid third-party service (Apify). YouTube uses its own free official API, but still needs its own API key.',
+    'apify_subtitle' => 'Apify fetches Instagram, TikTok, Facebook, X, and Threads. YouTube uses its own free API key.',
     'apify_token' => 'Apify API Token',
     'apify_token_hint_set' => 'A token is already set. Leave this field blank to keep the current token.',
     'apify_token_hint_unset' => "Not set yet — currently using the server's .env APIFY_TOKEN (if any). Fill this in to manage it from this page instead, no .env changes needed.",
@@ -48,9 +48,9 @@ return [
     'youtube_api_key_hint_unset' => "Not set yet — currently using the server's .env YOUTUBE_API_KEY (if any). Fill this in to manage it from this page instead, no .env changes needed.",
 
     'platform_title' => 'Tracked Platforms',
-    'platform_subtitle' => 'Uncheck a platform to hide it across the whole app — it won\'t be offered when adding an account, won\'t show on any card/chart/directory, and stops being fetched weekly. Existing data stays saved and reappears instantly once checked again.',
+    'platform_subtitle' => 'Uncheck a platform to hide it app-wide and pause weekly fetching. Saved data stays intact.',
     'platform_account_count' => ':count accounts',
 
     'metric_title' => 'Displayed Metrics',
-    'metric_subtitle' => 'Uncheck a component to hide it across the whole app — Metric Comparison, Platform Comparison, the Union/Conference/Church/Institution/Personal detail pages, and the Growth Score. Existing data stays saved and reappears instantly once checked again.',
+    'metric_subtitle' => 'Uncheck a metric to hide it from charts, comparisons, and the Growth Score. Saved data stays intact.',
 ];

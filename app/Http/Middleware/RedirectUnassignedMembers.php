@@ -17,6 +17,7 @@ class RedirectUnassignedMembers
      */
     private const ALLOWED_ROUTES = [
         'akun-saya',
+        'impersonate.stop',
         'logout',
         'locale.switch',
         'about',
@@ -32,13 +33,23 @@ class RedirectUnassignedMembers
         'churches.leaderboard',
         'churches.needs-attention',
         'churches.platform-comparison',
+        'churches.hashtag-comparison',
         'people.metric-comparison',
         'people.leaderboard',
         'people.platform-comparison',
+        'people.hashtag-comparison',
         'institutions.show',
         'institutions.metric-comparison',
         'institutions.leaderboard',
         'institutions.platform-comparison',
+        'institutions.hashtag-comparison',
+        'organizations.metric-comparison',
+        'organizations.leaderboard',
+        'organizations.platform-comparison',
+        'organizations.hashtag-comparison',
+        'divisions.show',
+        'unions.show',
+        'conferences.show',
         'profile.edit',
         'profile.update',
         'profile.password.update',
@@ -87,7 +98,14 @@ class RedirectUnassignedMembers
      * see BuildsLeaderboards::analyticsPersonScope()), so this middleware's stricter
      * self-only ownership check below is deliberately skipped for just these two.
      */
-    private const VIEW_ONLY_ROUTES = ['people.show', 'churches.show', 'institutions.show'];
+    private const VIEW_ONLY_ROUTES = [
+        'people.show',
+        'churches.show',
+        'institutions.show',
+        'divisions.show',
+        'unions.show',
+        'conferences.show',
+    ];
 
     /**
      * Route-model binding alone doesn't check ownership (anyone could type /personal/5),

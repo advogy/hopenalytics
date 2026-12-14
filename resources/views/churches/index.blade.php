@@ -7,13 +7,11 @@
          section below (Ringkasan/Tujuan/Pertumbuhan/Total Akun) — same information five times
          over on one page. Per the user's explicit call: shown once, compact, right here next to
          the page title instead — level on its own line, the actual region name(s) under it. --}}
-    <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{{ __('dashboard.heading') }}</h1>
-        <div class="text-right text-sm text-slate-500 dark:text-slate-400">
-            <p>{{ $regionScopeLabel['level'] }}</p>
-            @if ($regionScopeLabel['value'])
-                <p>{{ $regionScopeLabel['value'] }}</p>
-            @endif
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold-accent/30 bg-gold-soft px-3.5 py-1.5 text-xs font-semibold text-gold-text dark:bg-gold-soft-dark dark:text-gold-text-dark">
+            <span class="h-2 w-2 rounded-full bg-gold-accent" aria-hidden="true"></span>
+            <span>{{ $regionScopeLabel['level'] }}@if ($regionScopeLabel['value']) · {{ $regionScopeLabel['value'] }}@endif</span>
         </div>
     </div>
 
@@ -51,7 +49,7 @@
                     </a>
                 @endcan
             </div>
-            <div class="grid grid-cols-1 gap-4">
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 @foreach ($goalRows as $row)
                     <x-goal-card
                         :label="$row['label']"
@@ -94,30 +92,32 @@
         </div>
     @endif
 
-    <h2 class="mb-3 text-lg font-bold text-slate-900 dark:text-white">{{ __('dashboard.section_growth') }}</h2>
-
-    <div class="mb-8 grid grid-cols-1 gap-4">
-        <x-stat-card
-            href="#top-pertumbuhan"
-            icon="arrow-trending-up"
-            :label="__('dashboard.stat_weekly_growth')"
-            :value="($weeklyGrowth > 0 ? '+' : '') . number_format($weeklyGrowth)"
-            :hint="__('dashboard.stat_weekly_growth_hint')"
-        />
-    </div>
-
-    {{-- Top 5/Bottom 5 on the church's own accounts, or combined with its members' personal
-         accounts (see BuildsCombinedGrowth). Both are rendered; the buttons switch between them. --}}
     <div id="top-pertumbuhan" class="mb-8 scroll-mt-20" data-growth-mode-root>
-        <div class="mb-3 inline-flex rounded-lg border border-black/10 bg-white p-0.5 text-sm shadow-sm dark:border-white/10 dark:bg-slate-900" role="group" aria-label="{{ __('dashboard.growth_mode_label') }}">
-            @foreach (['own' => __('dashboard.growth_mode_own'), 'personal' => __('dashboard.growth_mode_personal'), 'combined' => __('dashboard.growth_mode_combined')] as $mode => $label)
-                <button
-                    type="button"
-                    data-growth-mode="{{ $mode }}"
-                    aria-pressed="{{ $mode === 'own' ? 'true' : 'false' }}"
-                    class="rounded-md px-3 py-1.5 font-medium text-slate-500 transition aria-pressed:bg-blue-600 aria-pressed:text-white dark:text-slate-400"
-                >{{ $label }}</button>
-            @endforeach
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ __('dashboard.section_growth') }}</h2>
+
+            {{-- Top 5/Bottom 5 on the church's own accounts, or combined with its members' personal
+                 accounts (see BuildsCombinedGrowth). Both are rendered; the buttons switch between them. --}}
+            <div class="inline-flex rounded-lg border border-black/10 bg-white p-0.5 text-sm shadow-sm dark:border-white/10 dark:bg-slate-900" role="group" aria-label="{{ __('dashboard.growth_mode_label') }}">
+                @foreach (['own' => __('dashboard.growth_mode_own'), 'personal' => __('dashboard.growth_mode_personal'), 'combined' => __('dashboard.growth_mode_combined')] as $mode => $label)
+                    <button
+                        type="button"
+                        data-growth-mode="{{ $mode }}"
+                        aria-pressed="{{ $mode === 'own' ? 'true' : 'false' }}"
+                        class="rounded-md px-3 py-1.5 font-medium text-slate-500 transition aria-pressed:bg-blue-600 aria-pressed:text-white dark:text-slate-400"
+                    >{{ $label }}</button>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="mb-6 grid grid-cols-1 gap-4">
+            <x-stat-card
+                href="#top-pertumbuhan"
+                icon="arrow-trending-up"
+                :label="__('dashboard.stat_weekly_growth')"
+                :value="($weeklyGrowth > 0 ? '+' : '') . number_format($weeklyGrowth)"
+                :hint="__('dashboard.stat_weekly_growth_hint')"
+            />
         </div>
 
         @foreach (['own' => [$topGrowthScores, $bottomGrowthScores], 'personal' => [$topPersonalGrowth, $bottomPersonalGrowth], 'combined' => [$topCombinedGrowth, $bottomCombinedGrowth]] as $mode => [$topRows, $bottomRows])
@@ -168,38 +168,31 @@
 
     <div class="mb-8 grid gap-6 lg:grid-cols-2">
         <div class="min-w-0 rounded-2xl border border-black/5 bg-white p-5 shadow-sm dark:border-white/5 dark:bg-slate-900">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-950/50 dark:text-blue-300">
-                        <x-icon name="users" class="h-5 w-5" />
-                    </span>
-                    <div class="min-w-0">
-                        <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('common.total') }}</p>
-                        <p class="text-3xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($totalSocialAccounts) }}</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-4">
-                    @foreach ($distributionChannels as $row)
-                        <div class="flex items-center gap-1.5">
-                            <x-platform-icon :platform="$row['platform']" class="h-9 w-9" />
-                            <span class="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{{ $row['count'] }}</span>
-                        </div>
-                    @endforeach
+            <div class="flex items-center gap-4">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-gold-text shadow-sm dark:bg-gold-soft-dark dark:text-gold-text-dark">
+                    <x-icon name="users" class="h-5 w-5" />
+                </span>
+                <div class="min-w-0">
+                    <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('common.total') }}</p>
+                    <p class="text-3xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($totalSocialAccounts) }}</p>
                 </div>
             </div>
 
-            <div class="mt-5 flex flex-wrap items-center gap-6 border-t border-black/5 pt-5 dark:border-white/5">
+            <div class="mt-5 grid grid-cols-2 gap-3 border-t border-black/5 pt-5 xl:grid-cols-4 dark:border-white/5">
                 @foreach ($accountsByOwnerType as $row)
-                    <div class="flex items-center gap-3">
-                        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
-                            <x-icon :name="$row['icon']" class="h-4 w-4" />
-                        </span>
-                        <div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">{{ $row['label'] }}</p>
-                            <p class="text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($row['count']) }}</p>
-                        </div>
+                    <div class="rounded-xl bg-gold-soft/75 px-3.5 py-2.5 dark:bg-gold-soft-dark/75">
+                        <p class="text-xs text-gold-text dark:text-gold-text-dark">{{ $row['label'] }}</p>
+                        <p class="mt-0.5 text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($row['count']) }}</p>
                     </div>
+                @endforeach
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-black/5 pt-3.5 text-xs dark:border-white/5">
+                @foreach ($distributionChannels as $row)
+                    <span class="inline-flex items-baseline gap-1.5 text-slate-500 dark:text-slate-400">
+                        <span class="font-medium text-slate-700 dark:text-slate-200">{{ $platformLabels[$row['platform']->value] ?? $row['platform']->value }}</span>
+                        <span class="font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($row['count']) }}</span>
+                    </span>
                 @endforeach
             </div>
         </div>
@@ -236,9 +229,6 @@
                     <p class="font-bold text-slate-900 dark:text-white">{{ __('hashtag.dashboard_summary_title') }}</p>
                     <p class="text-sm text-slate-500 dark:text-slate-400">
                         {{ __('hashtag.dashboard_summary_subtitle', ['count' => number_format($hashtagSummary['total'])]) }}
-                        @if ($hashtagSummary['topHashtag'])
-                            — {{ __('hashtag.dashboard_top_hashtag', ['tag' => $hashtagSummary['topHashtag']->display_tag, 'count' => number_format($hashtagSummary['topHashtagCount'])]) }}
-                        @endif
                     </p>
                 </div>
                 <a href="{{ \App\Support\ComparisonScope::church()->hashtagComparisonUrl() }}" class="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">
@@ -246,12 +236,21 @@
                 </a>
             </div>
 
-            <div class="flex flex-wrap items-center gap-6">
+            @if ($hashtagSummary['topHashtag'])
+                <div class="mb-4 rounded-xl bg-gold-soft/75 px-4 py-3 dark:bg-gold-soft-dark/75">
+                    <p class="text-lg font-bold text-slate-900 dark:text-white">{{ $hashtagSummary['topHashtag']->display_tag }}</p>
+                    <p class="text-xs text-gold-text dark:text-gold-text-dark">
+                        {{ __('hashtag.dashboard_top_hashtag', ['tag' => $hashtagSummary['topHashtag']->display_tag, 'count' => number_format($hashtagSummary['topHashtagCount'])]) }}
+                    </p>
+                </div>
+            @endif
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs">
                 @foreach (['youtube', 'instagram', 'tiktok'] as $platform)
-                    <div class="flex items-center gap-1.5">
-                        <x-platform-icon :platform="$platform" class="h-9 w-9" />
-                        <span class="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($hashtagSummary['byPlatform'][$platform] ?? 0) }}</span>
-                    </div>
+                    <span class="inline-flex items-baseline gap-1.5 text-slate-500 dark:text-slate-400">
+                        <span class="font-medium text-slate-700 dark:text-slate-200">{{ $platformLabels[$platform] ?? ucfirst($platform) }}</span>
+                        <span class="font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($hashtagSummary['byPlatform'][$platform] ?? 0) }}</span>
+                    </span>
                 @endforeach
             </div>
         </div>
@@ -311,22 +310,22 @@
         </div>
 
         <div class="mb-4 flex gap-2 overflow-x-auto border-b border-black/5 dark:border-white/5">
-            <button type="button" data-map-tab="heatmap" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="heatmap" class="border-b-2 border-gold-accent px-4 py-2 text-sm font-medium text-slate-900 transition dark:text-amber-200">
                 {{ __('dashboard.map_tab_heatmap') }}
             </button>
-            <button type="button" data-map-tab="wilayah" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="wilayah" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('dashboard.map_tab_region_heatmap') }}
             </button>
-            <button type="button" data-map-tab="gereja" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="gereja" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('dashboard.map_tab_church') }}
             </button>
-            <button type="button" data-map-tab="personal" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="personal" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('common.personal') }}
             </button>
-            <button type="button" data-map-tab="institusi" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="institusi" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('common.institution') }}
             </button>
-            <button type="button" data-map-tab="gabungan" class="border-b-2 px-4 py-2 text-sm font-medium transition">
+            <button type="button" data-map-tab="gabungan" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
                 {{ __('common.combined') }}
             </button>
         </div>
@@ -720,8 +719,9 @@
 
                     document.querySelectorAll('[data-map-tab]').forEach(function (btn) {
                         var isActive = btn.dataset.mapTab === tab;
-                        btn.classList.toggle('border-blue-600', isActive);
-                        btn.classList.toggle('text-blue-600', isActive);
+                        btn.classList.toggle('border-gold-accent', isActive);
+                        btn.classList.toggle('text-slate-900', isActive);
+                        btn.classList.toggle('dark:text-amber-200', isActive);
                         btn.classList.toggle('border-transparent', !isActive);
                         btn.classList.toggle('text-slate-500', !isActive);
                         btn.classList.toggle('dark:text-slate-400', !isActive);

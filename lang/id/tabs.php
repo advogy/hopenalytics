@@ -2,16 +2,16 @@
 
 // One-line note under a tab bar saying what the active tab is for (see components/tab-note).
 return [
-    'analytics_organisasi' => 'Statistik akun resmi Divisi, Uni, dan Daerah: jangkauan, views, likes, dan post, beserta pertumbuhannya.',
-    'analytics_gereja' => 'Statistik akun media sosial gereja per wilayah, beserta peringkat dan pertumbuhannya.',
-    'analytics_institusi' => 'Statistik akun media sosial institusi di wilayah Anda, beserta peringkat dan pertumbuhannya.',
-    'analytics_personal' => 'Statistik akun media sosial pribadi anggota, beserta peringkat dan pertumbuhannya.',
-    'analytics_hastag' => 'Postingan dari akun-akun terdaftar yang memakai hashtag yang sedang dilacak.',
+    'analytics_organisasi' => 'Pertumbuhan akun resmi entitas: jangkauan, views, likes, dan post.',
+    'analytics_gereja' => 'Pertumbuhan dan peringkat akun gereja per wilayah.',
+    'analytics_institusi' => 'Pertumbuhan dan peringkat akun institusi di wilayah Anda.',
+    'analytics_personal' => 'Pertumbuhan dan peringkat akun pribadi anggota.',
+    'analytics_hastag' => 'Postingan dari akun terdaftar yang memakai hashtag dilacak.',
 
-    'directory_organisasi' => 'Daftar akun media sosial resmi Divisi, Uni, dan Daerah, untuk diikuti atau dihubungi.',
-    'directory_gereja' => 'Daftar akun media sosial gereja, untuk diikuti atau dihubungi.',
-    'directory_institusi' => 'Daftar akun media sosial institusi, untuk diikuti atau dihubungi.',
-    'directory_personal' => 'Daftar akun media sosial pribadi anggota, untuk diikuti atau dihubungi.',
+    'directory_organisasi' => 'Akun resmi entitas untuk diikuti atau dihubungi.',
+    'directory_gereja' => 'Akun gereja untuk diikuti atau dihubungi.',
+    'directory_institusi' => 'Akun institusi untuk diikuti atau dihubungi.',
+    'directory_personal' => 'Akun pribadi anggota untuk diikuti atau dihubungi.',
 
     'accounts_divisi' => 'Tambah atau ubah Divisi dan kelola akun media sosial resminya.',
     'accounts_uni' => 'Tambah, ubah, atau nonaktifkan Uni dan kelola akun media sosial resminya.',
@@ -39,10 +39,10 @@ return [
     'profile_personal' => 'Data diri dan wilayah Anda: Uni, Daerah, dan gereja.',
     'profile_sosial' => 'Akun media sosial pribadi Anda yang dilacak.',
 
-    'queue_tertunda' => 'Ambil data per Uni, dan job pengambilan data yang masih antre dan belum dijalankan.',
-    'queue_aktif' => 'Batch pengambilan data yang sedang berjalan.',
-    'queue_selesai' => 'Batch pengambilan data yang sudah selesai.',
-    'queue_gagal' => 'Job yang gagal; bisa dicoba ulang atau dihapus.',
+    'queue_tertunda' => 'Ambil data per Uni dan pantau antrean job.',
+    'queue_aktif' => 'Batch yang sedang berjalan.',
+    'queue_selesai' => 'Batch yang telah selesai.',
+    'queue_gagal' => 'Job gagal yang bisa dicoba ulang atau dihapus.',
 
     'audit_aksi' => 'Riwayat tindakan admin: penugasan peran, perubahan akun, dan perubahan struktur organisasi.',
     'audit_login' => 'Riwayat login pengguna.',

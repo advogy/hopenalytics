@@ -18,12 +18,20 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
+
         DB::statement('ALTER TABLE churches MODIFY logo_url VARCHAR(2048) NULL');
         DB::statement('ALTER TABLE church_socials MODIFY profile_url VARCHAR(2048) NULL');
     }
 
     public function down(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
+
         DB::statement('ALTER TABLE churches MODIFY logo_url VARCHAR(255) NULL');
         DB::statement('ALTER TABLE church_socials MODIFY profile_url VARCHAR(255) NULL');
     }

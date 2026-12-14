@@ -8,7 +8,7 @@
 
 <div
     @if ($live) data-tab-note-box @endif
-    {{ $attributes->class(['-mt-2 mb-6 flex items-start gap-2 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-900 dark:bg-blue-950/40 dark:text-blue-200', 'hidden' => $live || blank($note)]) }}
+    {{ $attributes->class(['-mt-2 mb-6 flex items-start gap-2 rounded-xl border border-gold-accent/25 bg-gold-soft/60 px-4 py-3 text-sm text-slate-800 dark:bg-gold-soft-dark/60 dark:text-amber-100', 'hidden' => $live || blank($note)]) }}
 >
     <x-icon name="information-circle" class="mt-0.5 h-4 w-4 shrink-0" />
     <p>
