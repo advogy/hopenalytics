@@ -11,7 +11,7 @@ class ImpersonateController extends Controller
 {
     public function start(Request $request, User $target): RedirectResponse
     {
-        $this->authorize('impersonate', $target);
+        abort_unless($request->user()->can('impersonate', $target), 403);
 
         $request->session()->put([
             'impersonating_user_id' => $target->id,
