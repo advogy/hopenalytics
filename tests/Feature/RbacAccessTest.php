@@ -78,7 +78,7 @@ class RbacAccessTest extends TestCase
         foreach (['churches.analytics', 'organizations.metric-comparison', 'churches.hashtag-comparison', 'unions.show'] as $allowedRoute) {
             $request = Request::create('/test', 'GET');
             $request->setUserResolver(fn () => $member);
-            $request->setRouteResolver(fn () => (new Route('GET', '/test', fn () => null))->name($allowedRoute));
+            $request->setRouteResolver(fn () => (new Route('GET', '/test', fn () => null))->name($allowedRoute)->bind($request));
 
             $response = $middleware->handle($request, fn () => new Response('ok', 200));
             $this->assertSame(200, $response->getStatusCode(), "Plain member should reach {$allowedRoute}");
@@ -87,7 +87,7 @@ class RbacAccessTest extends TestCase
         foreach (['admin.users.index', 'admin.accounts.index', 'queue.index', 'settings.edit', 'churches.index'] as $blockedRoute) {
             $request = Request::create('/test', 'GET');
             $request->setUserResolver(fn () => $member);
-            $request->setRouteResolver(fn () => (new Route('GET', '/test', fn () => null))->name($blockedRoute));
+            $request->setRouteResolver(fn () => (new Route('GET', '/test', fn () => null))->name($blockedRoute)->bind($request));
 
             $response = $middleware->handle($request, fn () => new Response('ok', 200));
             $this->assertTrue($response->isRedirect(), "Plain member should be redirected from {$blockedRoute}");
