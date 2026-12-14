@@ -20,83 +20,66 @@
         {{-- "Tambah ..." buttons — open the same add/edit modal below (Edit's own trigger is
              row-actions.blade.php) instead of navigating to a separate add page. --}}
         <div class="flex flex-wrap items-center gap-3">
-            @if ($visibleTabs['divisi'])
-                <div data-tab-panel="divisi">
-                    @can('create', App\Models\Division::class)
-                        <button
-                            type="button"
-                            data-entity-modal-trigger="{{ route('admin.divisions.create') }}"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            {{ __('accounts.add_divisi') }}
-                        </button>
-                    @endcan
-                </div>
-            @endif
-            @if ($visibleTabs['uni'])
-                <div data-tab-panel="uni">
-                    @can('create', App\Models\Union::class)
-                        <button
-                            type="button"
-                            data-entity-modal-trigger="{{ route('admin.unions.create') }}"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            {{ __('accounts.add_uni') }}
-                        </button>
-                    @endcan
-                </div>
-            @endif
-            @if ($visibleTabs['daerah'])
-                <div data-tab-panel="daerah">
-                    @can('create', App\Models\Conference::class)
-                        <button
-                            type="button"
-                            data-entity-modal-trigger="{{ route('admin.conferences.create') }}"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            {{ __('accounts.add_daerah') }}
-                        </button>
-                    @endcan
-                </div>
-            @endif
-            @if ($visibleTabs['gereja'])
-                <div data-tab-panel="gereja">
-                    @can('create', App\Models\Church::class)
-                        <button
-                            type="button"
-                            data-entity-modal-trigger="{{ route('churches.create') }}"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            {{ __('accounts.add_gereja') }}
-                        </button>
-                    @endcan
-                </div>
-            @endif
-            @if ($visibleTabs['institusi'])
-                <div data-tab-panel="institusi">
-                    @can('create', App\Models\Institution::class)
-                        <button
-                            type="button"
-                            data-entity-modal-trigger="{{ route('admin.institutions.create') }}"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            {{ __('accounts.add_institusi') }}
-                        </button>
-                    @endcan
-                </div>
-            @endif
-            @if ($visibleTabs['personal'])
-                <div data-tab-panel="personal">
-                    @can('create', App\Models\Person::class)
-                        <button
-                            type="button"
-                            data-entity-modal-trigger="{{ route('people.create') }}"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            {{ __('accounts.add_personal') }}
-                        </button>
-                    @endcan
-                </div>
+            @if ($activeTab === 'divisi')
+                @can('create', App\Models\Division::class)
+                    <button
+                        type="button"
+                        data-entity-modal-trigger="{{ route('admin.divisions.create') }}"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                        {{ __('accounts.add_divisi') }}
+                    </button>
+                @endcan
+            @elseif ($activeTab === 'uni')
+                @can('create', App\Models\Union::class)
+                    <button
+                        type="button"
+                        data-entity-modal-trigger="{{ route('admin.unions.create') }}"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                        {{ __('accounts.add_uni') }}
+                    </button>
+                @endcan
+            @elseif ($activeTab === 'daerah')
+                @can('create', App\Models\Conference::class)
+                    <button
+                        type="button"
+                        data-entity-modal-trigger="{{ route('admin.conferences.create') }}"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                        {{ __('accounts.add_daerah') }}
+                    </button>
+                @endcan
+            @elseif ($activeTab === 'gereja')
+                @can('create', App\Models\Church::class)
+                    <button
+                        type="button"
+                        data-entity-modal-trigger="{{ route('churches.create') }}"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                        {{ __('accounts.add_gereja') }}
+                    </button>
+                @endcan
+            @elseif ($activeTab === 'institusi')
+                @can('create', App\Models\Institution::class)
+                    <button
+                        type="button"
+                        data-entity-modal-trigger="{{ route('admin.institutions.create') }}"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                        {{ __('accounts.add_institusi') }}
+                    </button>
+                @endcan
+            @elseif ($activeTab === 'personal')
+                @can('create', App\Models\Person::class)
+                    <button
+                        type="button"
+                        data-entity-modal-trigger="{{ route('people.create') }}"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                    >
+                        {{ __('accounts.add_personal') }}
+                    </button>
+                @endcan
             @endif
         </div>
     </div>
@@ -130,31 +113,32 @@
 
     <x-tab-bar>
         @if ($visibleTabs['divisi'])
-            <x-tab-button tab-key="divisi" :note="__('tabs.accounts_divisi')">{{ __('common.division') }}</x-tab-button>
+            <x-tab-link :href="route('admin.accounts.index', ['tab' => 'divisi'])" :active="$activeTab === 'divisi'" :note="__('tabs.accounts_divisi')">{{ __('common.division') }}</x-tab-link>
         @endif
         @if ($visibleTabs['uni'])
-            <x-tab-button tab-key="uni" :note="__('tabs.accounts_uni')">{{ __('common.union') }}</x-tab-button>
+            <x-tab-link :href="route('admin.accounts.index', ['tab' => 'uni'])" :active="$activeTab === 'uni'" :note="__('tabs.accounts_uni')">{{ __('common.union') }}</x-tab-link>
         @endif
         @if ($visibleTabs['daerah'])
-            <x-tab-button tab-key="daerah" :note="__('tabs.accounts_daerah')">{{ __('common.conference') }}</x-tab-button>
+            <x-tab-link :href="route('admin.accounts.index', ['tab' => 'daerah'])" :active="$activeTab === 'daerah'" :note="__('tabs.accounts_daerah')">{{ __('common.conference') }}</x-tab-link>
         @endif
         @if ($visibleTabs['gereja'])
-            <x-tab-button tab-key="gereja" :note="__('tabs.accounts_gereja')">{{ __('common.church') }}</x-tab-button>
+            <x-tab-link :href="route('admin.accounts.index', ['tab' => 'gereja'])" :active="$activeTab === 'gereja'" :note="__('tabs.accounts_gereja')">{{ __('common.church') }}</x-tab-link>
         @endif
         @if ($visibleTabs['institusi'])
-            <x-tab-button tab-key="institusi" :note="__('tabs.accounts_institusi')">{{ __('common.institution') }}</x-tab-button>
+            <x-tab-link :href="route('admin.accounts.index', ['tab' => 'institusi'])" :active="$activeTab === 'institusi'" :note="__('tabs.accounts_institusi')">{{ __('common.institution') }}</x-tab-link>
         @endif
         @if ($visibleTabs['personal'])
-            <x-tab-button tab-key="personal" :note="__('tabs.accounts_personal')">{{ __('common.personal') }}</x-tab-button>
+            <x-tab-link :href="route('admin.accounts.index', ['tab' => 'personal'])" :active="$activeTab === 'personal'" :note="__('tabs.accounts_personal')">{{ __('common.personal') }}</x-tab-link>
         @endif
         {{-- Impor Massal is its own page, grouped here (see App\Support\AdminHubs). --}}
         @can('manage-hierarchy')
             <x-tab-link :href="route('admin.bulk-import.index')">{{ __('nav.bulk_import') }}</x-tab-link>
         @endcan
     </x-tab-bar>
+    <x-tab-note :note="__('tabs.accounts_'.$activeTab)" />
 
-    @if ($visibleTabs['divisi'])
-    <div data-tab-panel="divisi">
+    @if ($activeTab === 'divisi')
+    <div>
         <x-admin-tab-filter-form
             tab="divisi"
             :active-tab="$activeTab"
@@ -220,8 +204,8 @@
     </div>
     @endif
 
-    @if ($visibleTabs['uni'])
-    <div data-tab-panel="uni">
+    @if ($activeTab === 'uni')
+    <div>
         <x-admin-tab-filter-form
             tab="uni"
             :active-tab="$activeTab"
@@ -306,8 +290,8 @@
     </div>
     @endif
 
-    @if ($visibleTabs['daerah'])
-    <div data-tab-panel="daerah">
+    @if ($activeTab === 'daerah')
+    <div>
         <x-admin-tab-filter-form
             tab="daerah"
             :active-tab="$activeTab"
@@ -390,8 +374,8 @@
     </div>
     @endif
 
-    @if ($visibleTabs['gereja'])
-    <div data-tab-panel="gereja">
+    @if ($activeTab === 'gereja')
+    <div>
         <x-admin-tab-filter-form
             tab="gereja"
             :active-tab="$activeTab"
@@ -484,8 +468,8 @@
     </div>
     @endif
 
-    @if ($visibleTabs['institusi'])
-    <div data-tab-panel="institusi">
+    @if ($activeTab === 'institusi')
+    <div>
         <x-admin-tab-filter-form
             tab="institusi"
             :active-tab="$activeTab"
@@ -578,8 +562,8 @@
     </div>
     @endif
 
-    @if ($visibleTabs['personal'])
-    <div data-tab-panel="personal">
+    @if ($activeTab === 'personal')
+    <div>
         <x-admin-tab-filter-form
             tab="personal"
             :active-tab="$activeTab"
@@ -681,8 +665,6 @@
         </x-admin-list-card>
     </div>
     @endif
-
-    @include('partials.tab-script', ['activeTab' => $activeTab])
 
     {{-- Shared across every "edit via modal" page (Kelola Akun's own 6 tabs here — Divisi/Uni/
          Daerah/Gereja/Institusi/Personal — Kelola Pengguna's own, ...) — see the partial's own
