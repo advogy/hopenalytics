@@ -9,7 +9,7 @@
     @if ($active) aria-current="page" @endif
     @class([
         'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition',
-        'border-blue-600 text-blue-600' => $active,
+        'border-gold-accent text-slate-900 dark:text-amber-200' => $active,
         'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200' => ! $active,
     ])
 >

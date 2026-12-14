@@ -234,7 +234,7 @@
                             @if ($item['external']) target="_blank" rel="noopener" @endif
                             @class([
                                 'flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors duration-150',
-                                'bg-blue-600/10 font-semibold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300' => $item['active'],
+                                'bg-gold-soft font-semibold text-blue-600 ring-1 ring-gold-accent/40 dark:bg-gold-soft-dark dark:text-gold-text-dark' => $item['active'],
                                 'text-slate-600 hover:bg-black/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white' => ! $item['active'],
                             ])
                         >
@@ -242,7 +242,7 @@
                                 :name="$item['icon']"
                                 @class([
                                     'h-4 w-4 shrink-0',
-                                    'text-blue-600 dark:text-blue-300' => $item['active'],
+                                    'text-gold-text dark:text-gold-text-dark' => $item['active'],
                                     'text-slate-400 dark:text-slate-500' => ! $item['active'],
                                 ])
                             />

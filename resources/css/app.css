@@ -8,8 +8,10 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Encode Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-heading: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     /*
      * Body text half a size up, per the user's explicit call (a full size up was too much):
@@ -31,14 +33,14 @@
      * badge's second stop) are pinned to the mark's exact Ink/Dawn hex values; the rest of
      * each ramp is derived around those anchors.
      */
-    --color-blue-50: #f4f7fb;
+    --color-blue-50: #f4f7fc;
     --color-blue-100: #e5ecf5;
     --color-blue-200: #c3d3ea;
     --color-blue-300: #95b2da;
     --color-blue-400: #6a91c8;
-    --color-blue-500: #32598f;
-    --color-blue-600: #1d3557;
-    --color-blue-700: #152842;
+    --color-blue-500: #1e3150;
+    --color-blue-600: #061c3a;
+    --color-blue-700: #1e3150;
     --color-blue-800: #0f1e33;
     --color-blue-900: #0b1728;
     --color-blue-950: #07101c;
@@ -55,9 +57,20 @@
     --color-violet-900: #6f3216;
     --color-violet-950: #371c10;
 
-    /* Semantic canvas surfaces (replaces scattered raw hex values in layouts) */
-    --color-canvas: #f8f4ec;
-    --color-canvas-dark: #16130f;
+    /* Stitch Modern Editorial Analytics canvas & warm gold accents */
+    --color-canvas: #fff8f2;
+    --color-canvas-dark: #1b1200;
+    --color-gold-accent: #e2b540;
+    --color-gold-soft: #fff2dd;
+    --color-gold-soft-dark: #2a1e00;
+    --color-gold-text: #775a00;
+    --color-gold-text-dark: #efc04b;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
 }
 
 /*

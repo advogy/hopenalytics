@@ -44,6 +44,11 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
 - **Extracted app-shell inline JS into Vite (`resources/js/app-shell.js`, `resources/js/app.js`, `resources/views/layouts/app.blade.php`):**
   - Moved ~320 lines of inline `<script>` (theme/sidebar/mobile/account menus, refresh progress widget, export dialog) into `resources/js/app-shell.js` bundled by Vite, leaving only `window.hopenalyticsConfig` in `app.blade.php`.
 
+- **Stitch Modern Editorial Analytics Theme (`resources/css/app.css`, `layouts/*.blade.php`, `components/*.blade.php`):**
+  - Updated `@theme` tokens to Stitch's warm ivory canvas (`#FFF8F2`), warm slate-espresso dark canvas (`#1B1200`), Deep Navy (`#061C3A` / `#1E3150`), and Warm Mustard Gold (`#E2B540` / `#FFF2DD`) accents.
+  - Loaded `Mulish` (headings/KPIs), `Encode Sans` (body), and `Source Code Pro` (monospace `@handles` in `social-account-row.blade.php`) across `app`, `guest`, and `presentation` layouts.
+  - Updated `tab-button`, `tab-link`, `stat-card`, `goal-card`, and `sidebar-nav` to use Warm Gold active underlines/badges and Deep Navy progress bars (leaving the Leaflet map theme for a later pass).
+
 ---
 
 ## Owner Action Items Before Merging to `main`
