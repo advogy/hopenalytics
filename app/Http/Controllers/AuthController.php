@@ -45,7 +45,13 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('churches.index'));
+        $fallbackRoute = match (true) {
+            $user->role === null && $user->profile_step_completed_at === null => route('profile.complete'),
+            $user->role === null => route('akun-saya'),
+            default => route('churches.index'),
+        };
+
+        return redirect()->intended($fallbackRoute);
     }
 
     public function logout(Request $request): RedirectResponse

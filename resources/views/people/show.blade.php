@@ -31,6 +31,15 @@
                  profile/edit.blade.php) — showing this shortcut there too is redundant. Every
                  other viewer with can:update (e.g. an admin who arrived via Analitik & Grafik
                  Personal) still gets it, instead of hunting for this row again in Kelola Akun. --}}
+            @if ($isOwnPerson)
+                <a
+                    href="{{ route('profile.edit', ['tab' => 'sosial']) }}"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:bg-slate-50 dark:border-white/10 dark:bg-slate-800 dark:hover:bg-slate-700"
+                >
+                    <x-icon name="pencil-square" class="h-4 w-4 text-slate-400" />
+                    {{ __('nav.my_profile') }}
+                </a>
+            @endif
             @can('update', $person)
                 @unless ($isOwnPerson)
                     <a

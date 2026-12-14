@@ -14,6 +14,9 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
   - Updated the header brand logo (`layouts/app.blade.php`) and Analytics back-link (`churches/analytics.blade.php`) to route plain members directly to `akun-saya` instead of bouncing through `churches.index`.
 - **Shared Account Health tab bar (`resources/views/partials/account-health-tabs.blade.php`):**
   - Linked all 4 Account Health pages (`needs-attention`, `auto-fetch-accounts`, `manual-accounts`, and `@can('manage-people')` `no-socials`) with a shared tab bar without changing any existing routes or permission gates.
+- **Smoother first-time login & personal dashboard (`app/Http/Controllers/AuthController.php`, `resources/views/people/show.blade.php`, `resources/views/auth/complete-profile.blade.php`):**
+  - `AuthController::login()` now sends plain members (`role === null`) directly to `profile.complete` (if incomplete) or `akun-saya` instead of bouncing through `churches.index`.
+  - Added a direct **My Profile / Profil Saya** (`profile.edit?tab=sosial`) button on `/dashboard` (`people/show.blade.php`) for `$isOwnPerson`, and increased mobile step-nav right padding (`pr-14`) on `auth/complete-profile.blade.php` to clear the 44×44px language switcher.
 
 ## 2. UI/UX, Accessibility & Theme/Branding Consistency
 - **Accessibility & tokens (`resources/css/app.css`):**
