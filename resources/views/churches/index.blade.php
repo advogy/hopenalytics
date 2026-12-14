@@ -192,7 +192,7 @@
             <div class="mt-5 grid grid-cols-2 gap-3 border-t border-black/5 pt-5 xl:grid-cols-4 dark:border-white/5">
                 @foreach ($accountsByOwnerType as $row)
                     <div class="rounded-xl bg-gold-soft/75 px-3.5 py-2.5 dark:bg-gold-soft-dark/75">
-                        <p class="truncate text-xs text-gold-text dark:text-gold-text-dark">{{ $row['label'] }}</p>
+                        <p class="text-xs text-gold-text dark:text-gold-text-dark">{{ $row['label'] }}</p>
                         <p class="mt-0.5 text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($row['count']) }}</p>
                     </div>
                 @endforeach
@@ -306,7 +306,7 @@
         </div>
 
         <div class="mb-4 flex gap-2 overflow-x-auto border-b border-black/5 dark:border-white/5">
-            <button type="button" data-map-tab="heatmap" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
+            <button type="button" data-map-tab="heatmap" class="border-b-2 border-gold-accent px-4 py-2 text-sm font-medium text-slate-900 transition dark:text-amber-200">
                 {{ __('dashboard.map_tab_heatmap') }}
             </button>
             <button type="button" data-map-tab="wilayah" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-slate-500 transition dark:text-slate-400">
