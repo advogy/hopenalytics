@@ -168,24 +168,13 @@
 
     <div class="mb-8 grid gap-6 lg:grid-cols-2">
         <div class="min-w-0 rounded-2xl border border-black/5 bg-white p-5 shadow-sm dark:border-white/5 dark:bg-slate-900">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-gold-text shadow-sm dark:bg-gold-soft-dark dark:text-gold-text-dark">
-                        <x-icon name="users" class="h-5 w-5" />
-                    </span>
-                    <div class="min-w-0">
-                        <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('common.total') }}</p>
-                        <p class="text-3xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($totalSocialAccounts) }}</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-4">
-                    @foreach ($distributionChannels as $row)
-                        <div class="flex items-center gap-1.5">
-                            <x-platform-icon :platform="$row['platform']" class="h-9 w-9" />
-                            <span class="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{{ $row['count'] }}</span>
-                        </div>
-                    @endforeach
+            <div class="flex items-center gap-4">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-gold-text shadow-sm dark:bg-gold-soft-dark dark:text-gold-text-dark">
+                    <x-icon name="users" class="h-5 w-5" />
+                </span>
+                <div class="min-w-0">
+                    <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('common.total') }}</p>
+                    <p class="text-3xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($totalSocialAccounts) }}</p>
                 </div>
             </div>
 
@@ -195,6 +184,15 @@
                         <p class="text-xs text-gold-text dark:text-gold-text-dark">{{ $row['label'] }}</p>
                         <p class="mt-0.5 text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($row['count']) }}</p>
                     </div>
+                @endforeach
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-black/5 pt-3.5 text-xs dark:border-white/5">
+                @foreach ($distributionChannels as $row)
+                    <span class="inline-flex items-baseline gap-1.5 text-slate-500 dark:text-slate-400">
+                        <span class="font-medium text-slate-700 dark:text-slate-200">{{ $platformLabels[$row['platform']->value] ?? $row['platform']->value }}</span>
+                        <span class="font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($row['count']) }}</span>
+                    </span>
                 @endforeach
             </div>
         </div>
@@ -231,9 +229,6 @@
                     <p class="font-bold text-slate-900 dark:text-white">{{ __('hashtag.dashboard_summary_title') }}</p>
                     <p class="text-sm text-slate-500 dark:text-slate-400">
                         {{ __('hashtag.dashboard_summary_subtitle', ['count' => number_format($hashtagSummary['total'])]) }}
-                        @if ($hashtagSummary['topHashtag'])
-                            — {{ __('hashtag.dashboard_top_hashtag', ['tag' => $hashtagSummary['topHashtag']->display_tag, 'count' => number_format($hashtagSummary['topHashtagCount'])]) }}
-                        @endif
                     </p>
                 </div>
                 <a href="{{ \App\Support\ComparisonScope::church()->hashtagComparisonUrl() }}" class="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">
@@ -241,12 +236,21 @@
                 </a>
             </div>
 
-            <div class="flex flex-wrap items-center gap-6">
+            @if ($hashtagSummary['topHashtag'])
+                <div class="mb-4 rounded-xl bg-gold-soft/75 px-4 py-3 dark:bg-gold-soft-dark/75">
+                    <p class="text-lg font-bold text-slate-900 dark:text-white">{{ $hashtagSummary['topHashtag']->display_tag }}</p>
+                    <p class="text-xs text-gold-text dark:text-gold-text-dark">
+                        {{ __('hashtag.dashboard_top_hashtag', ['tag' => $hashtagSummary['topHashtag']->display_tag, 'count' => number_format($hashtagSummary['topHashtagCount'])]) }}
+                    </p>
+                </div>
+            @endif
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs">
                 @foreach (['youtube', 'instagram', 'tiktok'] as $platform)
-                    <div class="flex items-center gap-1.5">
-                        <x-platform-icon :platform="$platform" class="h-9 w-9" />
-                        <span class="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{{ number_format($hashtagSummary['byPlatform'][$platform] ?? 0) }}</span>
-                    </div>
+                    <span class="inline-flex items-baseline gap-1.5 text-slate-500 dark:text-slate-400">
+                        <span class="font-medium text-slate-700 dark:text-slate-200">{{ $platformLabels[$platform] ?? ucfirst($platform) }}</span>
+                        <span class="font-semibold tabular-nums text-slate-900 dark:text-white">{{ number_format($hashtagSummary['byPlatform'][$platform] ?? 0) }}</span>
+                    </span>
                 @endforeach
             </div>
         </div>
