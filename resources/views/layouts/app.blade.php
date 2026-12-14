@@ -196,6 +196,25 @@
             @endauth
 
             <main id="main-content" class="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8">
+                @if (session()->has('impersonating_user_id') && auth()->check())
+                    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-accent/40 bg-gold-soft px-4 py-3 text-sm text-gold-text shadow-sm dark:bg-gold-soft-dark dark:text-gold-text-dark">
+                        <div class="flex items-center gap-2">
+                            <x-icon name="eye" class="h-4 w-4 shrink-0" />
+                            <span class="font-semibold">{{ __('users.impersonating_banner', ['name' => auth()->user()->name]) }}</span>
+                            <x-role-badge :role="auth()->user()->role" />
+                        </div>
+                        <form method="POST" action="{{ route('impersonate.stop') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                            >
+                                {{ __('users.impersonate_exit') }}
+                            </button>
+                        </form>
+                    </div>
+                @endif
+
                 @if (session('status'))
                     <div class="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400">
                         <x-icon name="check-circle" class="h-4 w-4 shrink-0" />

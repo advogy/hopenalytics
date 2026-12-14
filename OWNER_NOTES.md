@@ -52,6 +52,9 @@ This file tracks all updates made on the `feat/my-update1` branch so you can rev
   - Updated `analytics-region-filter.blade.php`, `analytics-entity-filter.blade.php`, `analytics-hero-kpi.blade.php`, and `tab-note.blade.php` so Analytics filter pills stretch cleanly without truncating placeholders and hero KPI / tab-note banners use the Stitch warm cream/gold palette.
   - Updated `directory-*-row.blade.php` and `group-toggle-all-button.blade.php` so Account Directory uses `Source Code Pro` (`font-mono`) for `@handles` and Stitch warm cream/gold avatars and Expand/Collapse All pills.
   - Refined `churches/index.blade.php` and `platform-score-card.blade.php` to match Stitch's minimal Dashboard cards: compact platform text strip at the bottom of Total Social Accounts, 2-column warm cream tiles for Platform Performance Score (`:show-metrics="false"`), and warm cream Hashtag spotlight card.
+- **Global Admin "View UI As User" Impersonation (`ImpersonateController`, `ApplyImpersonation`, `UserPolicy::impersonate`):**
+  - Added an eye-icon **"View UI as this user"** action in Kelola Pengguna (`admin/users/partials/row-actions.blade.php`) gated by `can:impersonate,target` (SuperAdmin & Admin Global only; Admin Global cannot impersonate SuperAdmin or peer Global accounts, and target must be active + verified).
+  - Uses `Auth::setUser($target)` in `ApplyImpersonation` middleware so `LoginLog` is never polluted and clicking **"Return to My Account"** (`POST /impersonate/stop`, allowlisted in `RedirectUnassignedMembers`) restores the admin's session immediately.
 
 ---
 

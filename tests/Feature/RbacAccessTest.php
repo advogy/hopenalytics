@@ -75,7 +75,7 @@ class RbacAccessTest extends TestCase
         $member = $this->makeUser(null);
         $middleware = new RedirectUnassignedMembers;
 
-        foreach (['churches.analytics', 'organizations.metric-comparison', 'churches.hashtag-comparison', 'unions.show'] as $allowedRoute) {
+        foreach (['churches.analytics', 'organizations.metric-comparison', 'churches.hashtag-comparison', 'unions.show', 'impersonate.stop'] as $allowedRoute) {
             $request = Request::create('/test', 'GET');
             $request->setUserResolver(fn () => $member);
             $request->setRouteResolver(fn () => (new Route('GET', '/test', fn () => null))->name($allowedRoute)->bind($request));
@@ -92,5 +92,28 @@ class RbacAccessTest extends TestCase
             $response = $middleware->handle($request, fn () => new Response('ok', 200));
             $this->assertTrue($response->isRedirect(), "Plain member should be redirected from {$blockedRoute}");
         }
+    }
+
+    public function test_global_admins_can_impersonate_lower_verified_active_users_only(): void
+    {
+        $superAdmin = $this->makeUser(UserRole::SuperAdmin, 1);
+        $adminGlobal = $this->makeUser(UserRole::AdminGlobal, 2);
+        $peerGlobal = $this->makeUser(UserRole::AdminGlobal, 3);
+        $adminUni = $this->makeUser(UserRole::AdminUni, 4);
+        $member = $this->makeUser(null, 5);
+        $unverified = $this->makeUser(null, 6);
+
+        foreach ([$superAdmin, $adminGlobal, $peerGlobal, $adminUni, $member] as $u) {
+            $u->email_verified_at = now();
+            $u->is_active = true;
+        }
+        $unverified->is_active = true;
+
+        $this->assertTrue($adminGlobal->can('impersonate', $member));
+        $this->assertFalse($adminGlobal->can('impersonate', $superAdmin));
+        $this->assertFalse($adminGlobal->can('impersonate', $peerGlobal));
+        $this->assertFalse($adminGlobal->can('impersonate', $unverified));
+        $this->assertFalse($adminUni->can('impersonate', $member));
+        $this->assertTrue($superAdmin->can('impersonate', $adminGlobal));
     }
 }

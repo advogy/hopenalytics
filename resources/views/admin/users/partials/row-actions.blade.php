@@ -13,6 +13,20 @@
     <p class="text-right text-xs text-slate-400 dark:text-slate-500">{{ __('users.this_is_you') }}</p>
 @else
     <div class="flex flex-nowrap items-center justify-end gap-3">
+        @can('impersonate', $user)
+            <form method="POST" action="{{ route('admin.users.impersonate', $user) }}">
+                @csrf
+                <button
+                    type="submit"
+                    title="{{ __('users.view_ui') }}"
+                    aria-label="{{ __('users.view_ui') }}"
+                    class="shrink-0 cursor-pointer text-slate-500 hover:text-gold-text dark:text-slate-400 dark:hover:text-gold-text-dark"
+                >
+                    <x-icon name="eye" class="h-5 w-5" />
+                </button>
+            </form>
+        @endcan
+
         {{-- Opens the same edit form in Kelola Pengguna's shared modal instead of navigating to
              a separate page — see admin/users/index.blade.php's edit-modal JS, which fetches
              this URL with ?modal=1 appended (same contract as Kelola Akun's own, see

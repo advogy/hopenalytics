@@ -121,4 +121,9 @@ return [
     'churches_none_left' => 'This account already manages every church in your region.',
     'church_added' => ':church was added to the churches :name manages.',
     'church_removed' => ':church was removed from the churches :name manages.',
+    'view_ui' => 'View UI as this user',
+    'impersonating_started' => 'Now viewing the UI as :name.',
+    'impersonating_stopped' => 'Returned to your own account.',
+    'impersonating_banner' => 'Viewing UI as :name',
+    'impersonate_exit' => 'Return to My Account',
 ];

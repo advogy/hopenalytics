@@ -17,6 +17,7 @@ class RedirectUnassignedMembers
      */
     private const ALLOWED_ROUTES = [
         'akun-saya',
+        'impersonate.stop',
         'logout',
         'locale.switch',
         'about',

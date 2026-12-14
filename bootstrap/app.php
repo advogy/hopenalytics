@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // brand-mark.blade.php's own defensive fallback (see that file), rather than by
         // reordering this middleware, since SetLocale can't safely move any earlier.
         $middleware->web(append: [
+            \App\Http\Middleware\ApplyImpersonation::class,
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\ResolveBrand::class,
             \App\Http\Middleware\SecurityHeaders::class,

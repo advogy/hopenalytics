@@ -121,4 +121,9 @@ return [
     'churches_none_left' => 'Semua gereja di wilayah Anda sudah dikelola akun ini.',
     'church_added' => ':church ditambahkan ke gereja yang dikelola :name.',
     'church_removed' => ':church dilepas dari gereja yang dikelola :name.',
+    'view_ui' => 'Lihat UI sebagai pengguna ini',
+    'impersonating_started' => 'Sekarang melihat UI sebagai :name.',
+    'impersonating_stopped' => 'Kembali ke akun Anda sendiri.',
+    'impersonating_banner' => 'Melihat UI sebagai :name',
+    'impersonate_exit' => 'Kembali ke Akun Saya',
 ];
