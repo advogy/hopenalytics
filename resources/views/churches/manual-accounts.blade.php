@@ -9,6 +9,8 @@
 @section('content')
     <x-back-link :href="route('admin.accounts.index')">{{ __('nav.manage_accounts') }}</x-back-link>
 
+    @include('partials.account-health-tabs')
+
     <div class="mb-6">
         <h1 class="mb-1 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{{ __('manual_accounts.title') }}</h1>
         <p class="text-sm text-slate-500 dark:text-slate-400">{{ __('manual_accounts.subtitle') }}</p>

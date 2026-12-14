@@ -15,7 +15,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>@yield('title', config('app.name'))</title>
 
-        <link rel="icon" type="image/svg+xml" href="{{ asset('images/hopenalytics-mark.svg') }}">
+        <link rel="icon" type="image/svg+xml" href="{{ $currentBrand?->logoUrl() ?: asset('images/hopenalytics-mark.svg') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -49,63 +49,49 @@
             }
         </style>
     </head>
-    <body class="flex min-h-screen flex-col bg-[#f8f4ec] font-sans text-slate-900 antialiased dark:bg-[#16130f] dark:text-slate-100">
+    <body class="flex min-h-screen flex-col bg-canvas font-sans text-slate-900 antialiased dark:bg-canvas-dark dark:text-slate-100">
+        <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+            {{ __('nav.skip_to_content') }}
+        </a>
         @include('partials.platform-icon-sprite')
-        <header class="sticky top-0 z-10 border-b border-black/5 bg-[#f8f4ec]/80 backdrop-blur-md dark:border-white/5 dark:bg-[#16130f]/80">
+        <header class="sticky top-0 z-20 border-b border-black/5 bg-canvas/85 backdrop-blur-md dark:border-white/5 dark:bg-canvas-dark/85">
             @php
                 // Members have their own dashboard (MyAccountController); every admin level's is
                 // the main church dashboard.
-                $dashboardRoute = auth()->user()?->role === null ? 'akun-saya' : 'churches.index';
-
-                // Which top-menu item the current page belongs to — sub-pages light up their
-                // section too (e.g. a leaderboard or platform comparison counts as Analitik).
-                $navActive = [
-                    'dashboard' => request()->routeIs($dashboardRoute),
-                    'directory' => request()->routeIs('churches.directory'),
-                    'analytics' => request()->routeIs(
-                        'churches.analytics',
-                        'churches.needs-attention',
-                        '*.metric-comparison',
-                        '*.leaderboard',
-                        '*.platform-comparison',
-                        '*.hashtag-comparison',
-                    ),
-                    'goals' => request()->routeIs('goals.index', 'goals.members'),
-                ];
+                $dashboardRoute = auth()->check() && auth()->user()->role === null ? 'akun-saya' : 'churches.index';
             @endphp
-            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
                 <div class="flex items-center justify-between py-2">
-                    <a href="{{ route('churches.index') }}" class="flex items-center gap-2.5">
-                        <x-brand-mark class="h-16 w-16 text-blue-600 dark:text-[#f3ead9]" />
-                        <span class="hidden text-xl font-semibold tracking-tight sm:inline">{{ config('app.name') }}</span>
-                    </a>
+                    <div class="flex items-center gap-2">
+                        @auth
+                            <button
+                                id="sidebar-toggle"
+                                type="button"
+                                aria-label="{{ __('nav.toggle_sidebar') }}"
+                                aria-expanded="true"
+                                aria-controls="app-sidebar"
+                                class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/5 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-white/5 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 lg:inline-flex"
+                            >
+                                <x-icon name="bars-3-bottom-left" class="h-5 w-5" />
+                            </button>
+                        @endauth
+                        <a href="{{ route($dashboardRoute) }}" class="flex items-center gap-2.5">
+                            <x-brand-mark class="h-12 w-12 text-blue-600 dark:text-[#f3ead9] sm:h-14 sm:w-14" />
+                            <span class="hidden text-xl font-semibold tracking-tight sm:inline">{{ $currentBrand?->name ?? config('app.name') }}</span>
+                        </a>
+                    </div>
 
-                    <div class="flex items-center gap-2 sm:gap-4">
-                        <div class="hidden items-center gap-4 lg:flex">
-                            @auth
-                                <a href="{{ route($dashboardRoute) }}" @if ($navActive['dashboard']) aria-current="page" @endif @class(['text-sm hover:text-blue-600 dark:hover:text-blue-400', 'font-medium text-blue-600 dark:text-blue-400' => $navActive['dashboard'], 'text-slate-500 dark:text-slate-400' => ! $navActive['dashboard']])>
-                                    {{ __('nav.dashboard') }}
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        @guest
+                            <div class="hidden items-center gap-4 lg:flex">
+                                <a href="{{ route('churches.presentation') }}" target="_blank" class="text-sm text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400">
+                                    {{ __('nav.presentation') }}
                                 </a>
-                            @endauth
-                            @can('view-directory')
-                                <a href="{{ route('churches.directory') }}" @if ($navActive['directory']) aria-current="page" @endif @class(['text-sm hover:text-blue-600 dark:hover:text-blue-400', 'font-medium text-blue-600 dark:text-blue-400' => $navActive['directory'], 'text-slate-500 dark:text-slate-400' => ! $navActive['directory']])>
-                                    {{ __('nav.directory') }}
-                                </a>
-                            @endcan
-                            @can('view-analytics')
-                                <a href="{{ route('churches.analytics') }}" @if ($navActive['analytics']) aria-current="page" @endif @class(['text-sm hover:text-blue-600 dark:hover:text-blue-400', 'font-medium text-blue-600 dark:text-blue-400' => $navActive['analytics'], 'text-slate-500 dark:text-slate-400' => ! $navActive['analytics']])>
-                                    {{ __('nav.analytics') }}
-                                </a>
-                            @endcan
-                            @can('view-goals')
-                                <a href="{{ route('goals.index') }}" @if ($navActive['goals']) aria-current="page" @endif @class(['text-sm hover:text-blue-600 dark:hover:text-blue-400', 'font-medium text-blue-600 dark:text-blue-400' => $navActive['goals'], 'text-slate-500 dark:text-slate-400' => ! $navActive['goals']])>
-                                    {{ __('nav.goals') }}
-                                </a>
-                            @endcan
-                            <a href="{{ route('churches.presentation') }}" target="_blank" class="text-sm text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400">
-                                {{ __('nav.presentation') }}
-                            </a>
-                        </div>
+                            </div>
+                        @endguest
 
                         @include('partials.language-switch')
 
@@ -113,7 +99,7 @@
                             id="theme-toggle"
                             type="button"
                             aria-label="{{ __('nav.toggle_theme') }}"
-                            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-white/5 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-white/5 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         >
                             <x-icon name="sun" class="hidden h-5 w-5 dark:block" />
                             <x-icon name="moon" class="block h-5 w-5 dark:hidden" />
@@ -126,14 +112,15 @@
                                         type="button"
                                         data-account-menu-toggle
                                         aria-expanded="false"
-                                        class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10"
+                                        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-black/5 dark:text-slate-200 dark:hover:bg-white/10"
                                     >
-                                        {{ auth()->user()->name }}
-                                        <x-icon name="chevron-down" class="h-4 w-4" />
+                                        <span>{{ auth()->user()->name }}</span>
+                                        <x-role-badge :role="auth()->user()->role" />
+                                        <x-icon name="chevron-down" class="h-4 w-4 text-slate-400" />
                                     </button>
                                     <div
                                         data-account-menu-panel
-                                        class="absolute right-0 top-full z-20 mt-2 hidden w-64 rounded-xl border border-black/5 bg-white p-1.5 shadow-lg dark:border-white/5 dark:bg-slate-900"
+                                        class="absolute right-0 top-full z-30 mt-2 hidden w-64 rounded-xl border border-black/5 bg-white p-1.5 shadow-lg dark:border-white/5 dark:bg-slate-900"
                                     >
                                         <div class="mb-1 border-b border-black/5 px-3 py-3 dark:border-white/5">
                                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ auth()->user()->name }}</p>
@@ -160,7 +147,7 @@
                             aria-label="{{ __('nav.open_menu') }}"
                             aria-expanded="false"
                             aria-controls="mobile-menu"
-                            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-white/5 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 lg:hidden"
+                            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/5 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 dark:border-white/5 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 lg:hidden"
                         >
                             <x-icon name="bars-3" class="block h-5 w-5" data-menu-icon-open />
                             <x-icon name="x-mark" class="hidden h-5 w-5" data-menu-icon-close />
@@ -169,31 +156,9 @@
                 </div>
 
                 <div id="mobile-menu" class="hidden overflow-y-auto overscroll-contain border-t border-black/5 pb-4 lg:hidden dark:border-white/5">
-                    <div class="flex flex-col gap-1 pt-3">
+                    <div class="flex flex-col gap-3 pt-4">
                         @auth
-                            <a href="{{ route($dashboardRoute) }}" @if ($navActive['dashboard']) aria-current="page" @endif @class(['rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800', 'font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40' => $navActive['dashboard'], 'text-slate-600 dark:text-slate-300' => ! $navActive['dashboard']])>
-                                {{ __('nav.dashboard') }}
-                            </a>
-                        @endauth
-                        @can('view-directory')
-                            <a href="{{ route('churches.directory') }}" @if ($navActive['directory']) aria-current="page" @endif @class(['rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800', 'font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40' => $navActive['directory'], 'text-slate-600 dark:text-slate-300' => ! $navActive['directory']])>
-                                {{ __('nav.directory') }}
-                            </a>
-                        @endcan
-                        @can('view-analytics')
-                            <a href="{{ route('churches.analytics') }}" @if ($navActive['analytics']) aria-current="page" @endif @class(['rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800', 'font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40' => $navActive['analytics'], 'text-slate-600 dark:text-slate-300' => ! $navActive['analytics']])>
-                                {{ __('nav.analytics') }}
-                            </a>
-                        @endcan
-                        @can('view-goals')
-                            <a href="{{ route('goals.index') }}" @if ($navActive['goals']) aria-current="page" @endif @class(['rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800', 'font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40' => $navActive['goals'], 'text-slate-600 dark:text-slate-300' => ! $navActive['goals']])>
-                                {{ __('nav.goals') }}
-                            </a>
-                        @endcan
-                        <a href="{{ route('churches.presentation') }}" target="_blank" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
-                            {{ __('nav.presentation') }}
-                        </a>
-                        @auth
+                            @include('partials.sidebar-nav')
                             <div class="mt-2 border-t border-black/5 pt-3 dark:border-white/5">
                                 <div class="px-3 pb-2">
                                     <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ auth()->user()->name }}</p>
@@ -202,10 +167,13 @@
                                 @include('partials.account-menu-items')
                             </div>
                         @else
-                            <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+                            <a href="{{ route('churches.presentation') }}" target="_blank" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+                                {{ __('nav.presentation') }}
+                            </a>
+                            <a href="{{ route('login') }}" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
                                 {{ __('nav.login') }}
                             </a>
-                            <a href="{{ route('register') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+                            <a href="{{ route('register') }}" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
                                 {{ __('nav.register') }}
                             </a>
                         @endauth
@@ -214,23 +182,36 @@
             </div>
         </header>
 
-        <main class="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
-            @if (session('status'))
-                <div class="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400">
-                    <x-icon name="check-circle" class="h-4 w-4 shrink-0" />
-                    {{ session('status') }}
-                </div>
-            @endif
+        <div class="mx-auto flex w-full max-w-7xl flex-1">
+            @auth
+                <aside
+                    id="app-sidebar"
+                    class="hidden w-64 shrink-0 border-r border-black/5 px-3 py-6 dark:border-white/5 lg:block"
+                >
+                    <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-1">
+                        @include('partials.sidebar-nav')
+                    </div>
+                </aside>
+            @endauth
 
-            @if (session('error'))
-                <div class="mb-6 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-400">
-                    <x-icon name="x-circle" class="h-4 w-4 shrink-0" />
-                    {{ session('error') }}
-                </div>
-            @endif
+            <main id="main-content" class="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8">
+                @if (session('status'))
+                    <div class="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400">
+                        <x-icon name="check-circle" class="h-4 w-4 shrink-0" />
+                        {{ session('status') }}
+                    </div>
+                @endif
 
-            @yield('content')
-        </main>
+                @if (session('error'))
+                    <div class="mb-6 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-400">
+                        <x-icon name="x-circle" class="h-4 w-4 shrink-0" />
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @yield('content')
+            </main>
+        </div>
 
         @include('partials.footer')
 
@@ -245,7 +226,7 @@
                     type="button"
                     data-export-close
                     aria-label="{{ __('nav.export_preview_close') }}"
-                    class="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
                 >
                     <x-icon name="x-circle" class="h-5 w-5" />
                 </button>
@@ -300,6 +281,31 @@
                     localStorage.setItem('theme', isDark ? 'dark' : 'light');
                 });
             } catch (e) { console.error('theme-toggle init failed', e); }
+
+            try {
+            (function () {
+                var sidebarToggle = document.getElementById('sidebar-toggle');
+                var sidebar = document.getElementById('app-sidebar');
+                if (! sidebarToggle || ! sidebar) return;
+
+                var applyState = function (collapsed) {
+                    sidebar.classList.toggle('lg:hidden', collapsed);
+                    sidebar.classList.toggle('lg:block', !collapsed);
+                    sidebarToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                };
+
+                if (localStorage.getItem('sidebar-collapsed') === 'true') {
+                    applyState(true);
+                }
+
+                sidebarToggle.addEventListener('click', function () {
+                    var isCollapsed = sidebar.classList.contains('lg:hidden');
+                    var nextCollapsed = !isCollapsed;
+                    applyState(nextCollapsed);
+                    localStorage.setItem('sidebar-collapsed', nextCollapsed ? 'true' : 'false');
+                });
+            })();
+            } catch (e) { console.error('sidebar-toggle init failed', e); }
 
             try {
             (function () {
