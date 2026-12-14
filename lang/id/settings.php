@@ -18,18 +18,18 @@ return [
     'days' => ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
 
     'cs_title' => 'Koordinator Global',
-    'cs_subtitle' => 'Nomor dan tautan ini dipakai sebagai default oleh tombol Customer Service di kanan bawah setiap halaman — dipakai untuk siapapun yang wilayah Uni-nya belum mengisi Koordinator Uni sendiri (diatur lewat Kelola Akun → Uni).',
+    'cs_subtitle' => 'Tautan Customer Service default bila Uni belum mengisi koordinatornya sendiri.',
     'cs_whatsapp_number' => 'Nomor WhatsApp Koordinator Global',
     'cs_whatsapp_number_hint' => 'Format internasional tanpa "+" atau angka 0 di depan, contoh: 628123456789. Kosongkan untuk menyembunyikan tautan ini.',
     'bulk_email_delay_seconds' => 'Jeda Antar Email Massal (detik)',
-    'bulk_email_delay_seconds_hint' => 'Jarak waktu antar pengiriman satu-per-satu saat fitur "Kirim Email ke Semua Akun" digunakan, supaya tidak melebihi batas kirim email dari penyedia hosting/SMTP Anda. Semakin besar angkanya, semakin lambat (tapi semakin aman) pengiriman selesai. Cek dulu batas kirim email Hostinger Anda sebelum mengubah nilai ini.',
+    'bulk_email_delay_seconds_hint' => 'Jeda antar email saat kirim massal agar tetap aman di bawah batas SMTP.',
     'cs_groups' => 'Grup Chat Global',
     'cs_groups_hint' => 'Grup WhatsApp/Messenger yang dipakai sebagai default — bisa lebih dari satu. Kosongkan untuk tidak menampilkan tautan grup sama sekali.',
     'group_link_placeholder' => 'https://chat.whatsapp.com/… atau https://m.me/…',
     'add_group' => 'Tambah Grup',
 
     'union_coordinators_title' => 'Koordinator per Uni',
-    'union_coordinators_subtitle' => 'Setiap Uni bisa punya koordinator WhatsApp dan grup chat sendiri, biasanya diisi oleh Admin Uni-nya masing-masing lewat Kelola Akun → Uni — tapi bisa juga diisi/diubah langsung dari sini. Uni yang belum diisi memakai Koordinator Global di atas sebagai gantinya.',
+    'union_coordinators_subtitle' => 'Koordinator WhatsApp dan grup per Uni (memakai Koordinator Global jika kosong).',
     'union_col_name' => 'Uni',
     'union_col_whatsapp' => 'Nomor WhatsApp',
     'union_col_group_link' => 'Grup Chat',
@@ -37,7 +37,7 @@ return [
     'union_coordinator_none' => 'Belum ada Uni aktif.',
 
     'apify_title' => 'Kredensial API & Auto-Fetch Mingguan',
-    'apify_subtitle' => 'Instagram, TikTok, Facebook, X, dan Threads diambil lewat layanan pihak ketiga (Apify) yang memakai kredit berbayar. YouTube memakai API resminya sendiri yang gratis, tapi tetap butuh kunci API sendiri.',
+    'apify_subtitle' => 'Apify mengambil data Instagram, TikTok, Facebook, X, dan Threads. YouTube memakai API gratisnya sendiri.',
     'apify_token' => 'Token API Apify',
     'apify_token_hint_set' => 'Token sudah diatur. Kosongkan kolom ini untuk mempertahankan token yang berlaku sekarang.',
     'apify_token_hint_unset' => 'Belum diatur — saat ini memakai APIFY_TOKEN dari .env server (jika ada). Isi untuk mengaturnya lewat halaman ini, tanpa perlu ubah .env.',
@@ -48,9 +48,9 @@ return [
     'youtube_api_key_hint_unset' => 'Belum diatur — saat ini memakai YOUTUBE_API_KEY dari .env server (jika ada). Isi untuk mengaturnya lewat halaman ini, tanpa perlu ubah .env.',
 
     'platform_title' => 'Platform yang Dilacak',
-    'platform_subtitle' => 'Matikan centang untuk menyembunyikan platform ini di seluruh aplikasi — tidak jadi pilihan saat menambah akun, tidak tampil di kartu/grafik/direktori, dan tidak lagi diambil datanya mingguan. Data yang sudah ada tetap tersimpan dan langsung muncul kembali begitu dicentang lagi.',
+    'platform_subtitle' => 'Matikan centang untuk menyembunyikan platform di seluruh aplikasi dan menjeda ambil data mingguan. Data lama tetap tersimpan.',
     'platform_account_count' => ':count akun',
 
     'metric_title' => 'Metrik yang Ditampilkan',
-    'metric_subtitle' => 'Matikan centang untuk menyembunyikan komponen ini di seluruh aplikasi — Perbandingan Metrik, Perbandingan Platform, halaman detail Uni/Daerah/Gereja/Institusi/Personal, dan Skor Pertumbuhan. Data yang sudah tersimpan tetap ada dan langsung muncul kembali begitu dicentang lagi.',
+    'metric_subtitle' => 'Matikan centang untuk menyembunyikan metrik dari grafik, perbandingan, dan Skor Pertumbuhan. Data lama tetap tersimpan.',
 ];

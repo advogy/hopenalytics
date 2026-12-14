@@ -22,7 +22,7 @@ return [
     'clear_queue_confirm' => 'Clear all pending jobs in the ":queue" queue? Unprocessed data will be lost and cannot be recovered.',
 
     'fetch_uni_title' => 'Fetch Data per Union',
-    'fetch_uni_subtitle' => 'Fetch data faster for just one Union, without waiting for the global refresh (every account) to finish.',
+    'fetch_uni_subtitle' => 'Fetch data for one Union without waiting for a full batch.',
     'fetch_uni_col_union' => 'Union',
     'fetch_uni_col_accounts' => 'Accounts',
     'fetch_uni_col_last_fetched' => 'Last Fetched',

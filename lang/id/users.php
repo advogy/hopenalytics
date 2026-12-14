@@ -64,7 +64,7 @@ return [
     'change_region_none_current' => 'Tidak ada',
 
     'trashed_title' => 'Pengguna Terhapus',
-    'trashed_subtitle' => 'Akun yang sudah "dihapus" (soft delete) — baris ini masih ada di database dan bisa saja masih menyangkut penugasan lama. Pulihkan kalau salah hapus, atau hapus permanen untuk benar-benar membersihkannya.',
+    'trashed_subtitle' => 'Akun yang dihapus sementara (soft delete). Pulihkan atau hapus permanen di sini.',
     'no_trashed' => 'Tidak ada pengguna yang terhapus.',
     'col_deleted_at' => 'Dihapus Pada',
     'restore' => 'Pulihkan',
@@ -73,7 +73,7 @@ return [
 
     'edit_title' => 'Edit Akun Pengguna',
     'edit_name_label' => 'Nama Akun',
-    'edit_name_hint' => 'Nama login/tampilan akun ini. Berbeda dari nama profil Personal (Direktori Akun), yang diedit terpisah lewat Kelola Akun.',
+    'edit_name_hint' => 'Nama tampilan login (terpisah dari nama profil Personal).',
 
     'this_is_you' => 'Ini akun Anda',
 
@@ -110,7 +110,7 @@ return [
     'otp_resent_bulk' => ':count dari :total OTP berhasil dikirim ulang.',
     'otp_resend_bulk_none' => 'Tidak ada akun terpilih yang masih menunggu verifikasi.',
     'churches_title' => 'Gereja yang Dikelola',
-    'churches_intro' => 'Admin gereja bisa mengelola lebih dari satu gereja, misalnya bila melayani di dua gereja. Gereja utama diganti lewat Ganti Wilayah.',
+    'churches_intro' => 'Tambahkan gereja ekstra untuk admin gereja. Gereja utama diubah lewat Ganti Wilayah.',
     'churches_main' => 'Gereja utama',
     'churches_main_hint' => 'Gereja utama diganti atau dilepas lewat Ganti Wilayah.',
     'churches_main_hint_short' => 'Utama',
