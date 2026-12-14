@@ -1,0 +1,46 @@
+# Owner Handover Notes (`feat/my-update1`)
+
+This file tracks all updates made on the `feat/my-update1` branch so you can review what changed, why it changed, and what to verify on your end before merging to `main`.
+
+---
+
+## 1. Navigation & Plain-Member Routing Fixes
+- **Role-aware collapsible sidebar (`resources/views/partials/sidebar-nav.blade.php`):**
+  - Replaced the overloaded top-right user dropdown with a desktop collapsible left sidebar (also reused in the mobile drawer), organized into four clear sections: **Insights**, **My Workspace**, **Manage**, and **System**.
+  - Streamlined `resources/views/partials/account-menu-items.blade.php` strictly to identity & account actions (**My Profile + Role Badge**, **About**, **Sign Out**).
+  - Added EN/ID labels in `lang/en/nav.php` and `lang/id/nav.php`, plus sidebar icons in `resources/views/components/icon.blade.php`.
+- **Fixed plain-member Analytics bounce (`app/Http/Middleware/RedirectUnassignedMembers.php`):**
+  - Added `organizations.*` comparison routes, `*.hashtag-comparison` routes, and read-only `divisions.show`, `unions.show`, and `conferences.show` to `ALLOWED_ROUTES` (and `VIEW_ONLY_ROUTES` for org show pages) so plain members (`role === null`) are no longer silently redirected to `/dashboard` when clicking visible Analytics tabs/buttons.
+  - Updated the header brand logo (`layouts/app.blade.php`) and Analytics back-link (`churches/analytics.blade.php`) to route plain members directly to `akun-saya` instead of bouncing through `churches.index`.
+- **Shared Account Health tab bar (`resources/views/partials/account-health-tabs.blade.php`):**
+  - Linked all 4 Account Health pages (`needs-attention`, `auto-fetch-accounts`, `manual-accounts`, and `@can('manage-people')` `no-socials`) with a shared tab bar without changing any existing routes or permission gates.
+
+## 2. UI/UX, Accessibility & Theme/Branding Consistency
+- **Accessibility & tokens (`resources/css/app.css`):**
+  - Added semantic `--color-canvas` / `--color-canvas-dark` tokens, global `:focus-visible` keyboard rings, `cursor: pointer` on interactive controls, and `@media (prefers-reduced-motion: reduce)`.
+  - Added a **Skip to main content** link and upgraded header/dialog/language icon buttons to **44×44px** (`h-11 w-11`) in `layouts/app.blade.php`, `layouts/presentation.blade.php`, and `partials/language-switch.blade.php`.
+  - Updated `partials/floating-widgets.blade.php` to use `violet-600` tokens, `aria-expanded`, and reduced-motion-aware smooth scrolling.
+- **Layout & Brand Consistency (`layouts/app.blade.php`, `layouts/guest.blade.php`, `layouts/presentation.blade.php`):**
+  - Unified light/dark canvas tokens (`bg-canvas` / `dark:bg-canvas-dark`) and `dark:bg-slate-900` cards across all 3 HTML layouts (removing `#0b1728` / `#0f1e33` dark navy divergence on `presentation.blade.php`).
+  - Synced favicon and header brand title to `$currentBrand` with `config('app.name')` fallback, and updated `guest.blade.php` logo link to `route('login')`.
+- **Email & PDF Export Branding (`resources/views/emails/*.blade.php`, `resources/views/exports/pdf.blade.php`):**
+  - Added a consistent Ink (`#1d3557`) `config('app.name')` header to all 4 email templates and switched `admin-suggestion-approved.blade.php` CTA button from `#2563eb` to `#1d3557`.
+  - Added an Ink (`#1d3557`) brand eyebrow header to `exports/pdf.blade.php`.
+
+## 3. Reliability, Code Cleanup & Tests
+- **Synced Analytics view with `BuildsLeaderboards` (`app/Http/Controllers/ChurchDashboardController.php`, `resources/views/churches/analytics.blade.php`):**
+  - Passed `isNasionalView`, `isUniView`, and `showDivisionHeader` directly from `ChurchDashboardController::analytics()` and removed the duplicate outdated calculation in `analytics.blade.php`.
+- **Prevented 24h cron lockouts (`routes/console.php`):**
+  - Set `->withoutOverlapping(5)` on `queue:work` and `->withoutOverlapping(30)` on `church-stats:fetch-all`, and removed the unused `inspire` starter command.
+- **Deduplicated batch refresh (`app/Http/Controllers/ChurchRefreshController.php`):**
+  - Extracted `readySocialsQuery()` and `dispatchSocialBatch()`, and added an early return in `all()` when 0 accounts are due so it never dispatches an empty `Bus::batch([])`.
+- **Added RBAC & fencing tests (`tests/Feature/RbacAccessTest.php`):**
+  - No-DB feature tests (matching `LocaleDetectionTest`) covering global-only `trigger-refresh`/`settings`/`queue`/`goals`, SuperAdmin-only gates, read-only `Pimpinan` blocks, and `RedirectUnassignedMembers` allow/block rules.
+
+---
+
+## Owner Action Items Before Merging to `main`
+- [ ] **Run PHPUnit & Pint locally/CI:** `composer run test` and `./vendor/bin/pint --test` *(not run in the contributor's local environment because PHP/Composer were not installed; `npm run build` passed cleanly)*.
+- [ ] **Check `.env` `APP_NAME`:** If you want the deployment to display **AdventInsights** instead of **Hopenalytics**, set `APP_NAME=AdventInsights` in `.env` (and optionally replace the remaining hardcoded `"Hopenalytics"` strings in `lang/{en,id}/engagement.php`, `lang/{en,id}/export.php`, and `partials/legal-document.blade.php`).
+- [ ] **Smoke-test 4 roles:** SuperAdmin, Admin Daerah, Admin Gereja, and Plain Member (`role = null`) — verify sidebar navigation, `/analytics`, `/akun-bermasalah`, `/gereja/presentation`, and mobile drawer.
+- [ ] **Bump release version on merge:** Release version/tags were left untouched for you to bump on merge to `main`.
